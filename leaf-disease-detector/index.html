@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LeafGuard AI — Plant Disease Diagnostics</title>
+  <title>LeafGuard AI — Plant Disease Diagnostics | Built by Mohammad Hasnain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -181,6 +181,13 @@
       max-width: 62ch;
     }
 
+    .author-line {
+      margin-top: 8px !important;
+      font-size: 0.8rem !important;
+      font-weight: 600;
+      color: var(--mint) !important;
+    }
+
     .specs {
       display: flex;
       gap: 8px;
@@ -242,15 +249,9 @@
       white-space: nowrap;
     }
 
-    /* Source Picker Row (Upload + Camera) */
-    .source-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     .btn-source {
+      width: 100%;
+      margin-bottom: 12px;
       background: var(--surface-tint);
       color: var(--forest-dark);
       border: 1px solid #bfd3c5;
@@ -284,6 +285,14 @@
       background: var(--mint-soft);
     }
 
+    .dropzone input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .upload-icon {
       width: 42px;
       height: 42px;
@@ -305,45 +314,6 @@
     .dropzone-hint {
       color: var(--muted);
       font-size: 0.8rem;
-    }
-
-    /* Live Camera Box */
-    .camera-box {
-      display: none;
-      margin-top: 12px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      overflow: hidden;
-      background: #0d1b12;
-    }
-
-    .camera-video {
-      display: block;
-      width: 100%;
-      max-height: 260px;
-      object-fit: cover;
-      background: #0d1b12;
-    }
-
-    .camera-controls {
-      display: flex;
-      gap: 8px;
-      padding: 10px;
-      background: var(--surface-tint);
-      border-top: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-
-    .btn-capture {
-      flex: 1;
-      background: var(--forest-mid);
-      color: #ffffff;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-    }
-
-    .btn-capture:hover:not(:disabled) {
-      background: var(--forest-dark);
     }
 
     /* Preview Frame */
@@ -837,7 +807,7 @@
     /* Footer */
     footer {
       background: var(--forest-dark);
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.82);
       padding: 12px 20px;
       text-align: center;
       font-size: 0.8rem;
@@ -871,7 +841,6 @@
         padding: 15px;
         border-radius: 14px;
       }
-      .source-row,
       .actions,
       .action-stack {
         grid-template-columns: 1fr;
@@ -915,7 +884,8 @@
       <div>
         <span class="hero-eyebrow" data-i18n="heroEyebrow">Botanical Vision Diagnostics</span>
         <h1 data-i18n="heroTitle">Show it a leaf. Spot early stress fast.</h1>
-        <p data-i18n="heroSub">Upload a photo or take a picture with your camera of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
+        <p data-i18n="heroSub">Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
+        <p class="author-line" data-i18n="builtByLine">Built by Muhammad Hasnain</p>
       </div>
       <div class="specs">
         <span class="spec-tag" data-i18n="specVision">MobileNetV2 Vision</span>
@@ -924,35 +894,24 @@
     </div>
 
     <div class="workspace">
-      <!-- Left Card: Upload, Camera & Preview -->
+      <!-- Left Card: Upload & Preview -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title" data-i18n="uploadTitle">Leaf Sample</h2>
-          <span class="step-badge" data-i18n="step1">Step 1 • Upload / Camera</span>
+          <span class="step-badge" data-i18n="step1">Step 1 • Upload</span>
         </div>
 
-        <input type="file" id="fileInput" accept="image/*" style="display:none;">
-        <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" style="display:none;">
+        <button type="button" class="btn-source" id="uploadTriggerBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span data-i18n="uploadBtn">Upload Photo</span>
+        </button>
 
-        <div class="source-row">
-          <button type="button" class="btn-source" id="uploadTriggerBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <span data-i18n="uploadBtn">Upload Photo</span>
-          </button>
-          <button type="button" class="btn-source" id="cameraTriggerBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-            <span data-i18n="cameraBtn">Use Camera</span>
-          </button>
-        </div>
-
-        <div class="dropzone" id="dropzone" role="button" tabindex="0">
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/*">
           <span class="upload-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -962,15 +921,7 @@
           </span>
           <span class="dropzone-title" data-i18n="dropTitle">Drop a leaf image here or click to browse</span>
           <span class="dropzone-hint" data-i18n="dropHint">Supports JPG, PNG, or WEBP (auto-resized if large)</span>
-        </div>
-
-        <div class="camera-box" id="cameraBox">
-          <video id="cameraVideo" class="camera-video" autoplay playsinline muted></video>
-          <div class="camera-controls">
-            <button type="button" class="btn-capture" id="capturePhotoBtn" data-i18n="captureBtn">Take Picture</button>
-            <button type="button" class="btn-secondary" id="closeCameraBtn" data-i18n="closeCameraBtn">Close</button>
-          </div>
-        </div>
+        </label>
 
         <div class="preview-wrap" id="previewWrap">
           <img id="preview" class="preview" alt="Preview of the selected leaf">
@@ -1010,7 +961,7 @@
             </svg>
           </div>
           <h3 data-i18n="emptyTitle">No leaf scanned yet</h3>
-          <p data-i18n="emptySub">Upload or capture a leaf photo on the left and click Analyze Leaf to see the condition and confidence score.</p>
+          <p data-i18n="emptySub">Upload a leaf photo on the left and click Analyze Leaf to see the condition and confidence score.</p>
         </div>
 
         <div class="loading-box" id="loading">
@@ -1044,7 +995,7 @@
           </div>
 
           <div class="invalid-note" id="invalidNote" data-i18n="invalidNote">
-            No valid plant species or clear leaf detected. Please upload or take a clear single-leaf photo from one of the 14 supported crop species.
+            No valid plant species or clear leaf detected. Please upload a clear single-leaf photo from one of the 14 supported crop species.
           </div>
 
           <div class="low-note" id="lowNote" data-i18n="lowNote">
@@ -1112,7 +1063,7 @@
   </main>
 
   <footer>
-    <span data-i18n="footerNote">This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.</span>
+    <span data-i18n="footerNote">Built by Muhammad Hasnain — This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.</span>
   </footer>
 
   <script>
@@ -1127,15 +1078,13 @@
         navBadge: "38 Classes • 14 Crop Species",
         heroEyebrow: "Botanical Vision Diagnostics",
         heroTitle: "Show it a leaf. Spot early stress fast.",
-        heroSub: "Upload a photo or take a picture with your camera of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.",
+        heroSub: "Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.",
+        builtByLine: "Built by Muhammad Hasnain",
         specVision: "MobileNetV2 Vision",
         specXai: "DeepSeek XAI",
         uploadTitle: "Leaf Sample",
-        step1: "Step 1 • Upload / Camera",
+        step1: "Step 1 • Upload",
         uploadBtn: "Upload Photo",
-        cameraBtn: "Use Camera",
-        captureBtn: "Take Picture",
-        closeCameraBtn: "Close",
         dropTitle: "Drop a leaf image here or click to browse",
         dropHint: "Supports JPG, PNG, or WEBP (auto-resized if large)",
         analyzeBtn: "Analyze Leaf",
@@ -1143,11 +1092,11 @@
         reportTitle: "Diagnostic Report",
         step2: "Step 2 • Results",
         emptyTitle: "No leaf scanned yet",
-        emptySub: "Upload or capture a leaf photo on the left and click Analyze Leaf to see the condition and confidence score.",
+        emptySub: "Upload a leaf photo on the left and click Analyze Leaf to see the condition and confidence score.",
         loadingTitle: "Scanning leaf patterns...",
         loadingSub: "Running MobileNetV2 inference",
         confidenceLabel: "Model Confidence",
-        invalidNote: "No valid plant species or clear leaf detected. Please upload or take a clear single-leaf photo from one of the 14 supported crop species.",
+        invalidNote: "No valid plant species or clear leaf detected. Please upload a clear single-leaf photo from one of the 14 supported crop species.",
         lowNote: "Moderate confidence: a closer, well-lit photo of a single leaf will give a stronger result.",
         gradTitle: "Detected Leaf Region Focus Map (Grad-Style)",
         tabBoth: "Side by Side",
@@ -1163,7 +1112,7 @@
         explainingBtn: "Generating AI Explanation...",
         pdfBtn: "Generate PDF Report",
         explainBlocked: "Explainable AI is turned off because no reliable plant species match was found. Upload a valid plant leaf image first.",
-        footerNote: "This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.",
+        footerNote: "Built by Muhammad Hasnain — This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.",
         healthyBadge: "Normal / Healthy",
         diseaseBadge: "Disease Found",
         invalidBadge: "Uncertain / Non-Plant",
@@ -1172,16 +1121,15 @@
         normalSummary: (pct) => `${pct}% Normal (Healthy Leaf)`,
         diseaseSummary: (pct, cond) => `${pct}% Disease Detected (${cond})`,
         invalidSummary: (pct) => `${pct}% Unreliable Match (No Plant Species Confirmed)`,
-        errNoFile: "Choose or capture an image file to continue.",
+        errNoFile: "Choose an image file to continue.",
         errBadType: "Please choose a valid image file (JPG, PNG, or WEBP).",
         errEmpty: "This file is empty. Choose another image.",
         errTooBig: "This image is over 4 MB even after resizing. Choose a smaller photo.",
-        errCamera: "Camera could not be opened. Please allow camera permission or use Upload Photo.",
         errNetwork: "Could not reach the server. Check your connection and try again.",
         errAnalyze: "The image could not be analyzed. Please try again.",
         errExplain: "No explanation is available right now. Please try again.",
         langToggle: "اردو",
-        pdfTitle: "LeafGuard AI — Leaf Diagnostic Report",
+        pdfTitle: "LeafGuard AI — Leaf Diagnostic Report (Muhammad Hasnain)",
         pdfPlant: "Plant Species",
         pdfCondition: "Condition / Status",
         pdfConfidence: "Confidence",
@@ -1196,15 +1144,13 @@
         navBadge: "38 اقسام • 14 پودوں کی نسلیں",
         heroEyebrow: "پودوں کی تشخیص کا نظام",
         heroTitle: "پتے کی تصویر دیں، بیماری جلدی پہچانیں",
-        heroSub: "14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر اپ لوڈ کریں یا کیمرے سے لیں تاکہ معلوم ہو سکے کہ پتہ نارمل ہے یا کسی بیماری کا شکار ہے۔",
+        heroSub: "14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر اپ لوڈ کریں تاکہ معلوم ہو سکے کہ پتہ نارمل ہے یا کسی بیماری کا شکار ہے۔",
+        builtByLine: "تیار کردہ: محمد حسنین",
         specVision: "موبائل نیٹ وی 2 وژن",
         specXai: "ڈیپ سیک وضاحت",
         uploadTitle: "پتے کا نمونہ",
-        step1: "مرحلہ 1 • اپ لوڈ / کیمرہ",
+        step1: "مرحلہ 1 • اپ لوڈ",
         uploadBtn: "تصویر اپ لوڈ کریں",
-        cameraBtn: "کیمرہ استعمال کریں",
-        captureBtn: "تصویر کھینچیں",
-        closeCameraBtn: "بند کریں",
         dropTitle: "پتے کی تصویر یہاں لائیں یا منتخب کرنے کے لیے کلک کریں",
         dropHint: "JPG، PNG یا WEBP تصویر (بڑی تصویر خود بخود چھوٹی ہو جائے گی)",
         analyzeBtn: "پتے کا معائنہ کریں",
@@ -1212,7 +1158,7 @@
         reportTitle: "تشخیصی رپورٹ",
         step2: "مرحلہ 2 • نتائج",
         emptyTitle: "ابھی تک کوئی پتہ اسکین نہیں ہوا",
-        emptySub: "بائیں جانب پتے کی تصویر اپ لوڈ کریں یا کیمرے سے لیں اور معائنہ کریں پر کلک کریں۔",
+        emptySub: "بائیں جانب پتے کی تصویر اپ لوڈ کریں اور معائنہ کریں پر کلک کریں۔",
         loadingTitle: "پتے کے نشانات کا جائزہ لیا جا رہا ہے...",
         loadingSub: "ماڈل کے ذریعے تجزیہ جاری ہے",
         confidenceLabel: "ماڈل کا اعتماد",
@@ -1232,7 +1178,7 @@
         explainingBtn: "وضاحت تیار کی جا رہی ہے...",
         pdfBtn: "پی ڈی ایف رپورٹ بنائیں",
         explainBlocked: "چونکہ پودے کی معتبر قسم نہیں ملی، اس لیے اے آئی وضاحت غیر فعال ہے۔ پہلے درست پتے کی تصویر دیں۔",
-        footerNote: "یہ ٹول تصویر کے نشانات پہچانتا ہے اور زرعی ماہر کے مشورے کا متبادل نہیں ہے۔",
+        footerNote: "تیار کردہ: محمد حسنین — یہ ٹول تصویر کے نشانات پہچانتا ہے اور زرعی ماہر کے مشورے کا متبادل نہیں ہے۔",
         healthyBadge: "نارمل / صحت مند",
         diseaseBadge: "بیماری ملی",
         invalidBadge: "غیر یقینی / پودا نہیں",
@@ -1241,16 +1187,15 @@
         normalSummary: (pct) => `${pct}% نارمل (صحت مند پتہ)`,
         diseaseSummary: (pct, cond) => `${pct}% بیماری کی نشاندہی (${cond})`,
         invalidSummary: (pct) => `${pct}% غیر یقینی نتیجہ (پودے کی قسم تصدیق نہیں ہوئی)`,
-        errNoFile: "جاری رکھنے کے لیے تصویر منتخب کریں یا کیمرے سے لیں۔",
+        errNoFile: "جاری رکھنے کے لیے تصویر منتخب کریں۔",
         errBadType: "براہ کرم درست تصویر (JPG، PNG یا WEBP) منتخب کریں۔",
         errEmpty: "یہ فائل خالی ہے۔ کوئی اور تصویر منتخب کریں۔",
         errTooBig: "تصویر 4 MB سے بڑی ہے۔ براہ کرم چھوٹی تصویر منتخب کریں۔",
-        errCamera: "کیمرہ شروع نہیں ہو سکا۔ براہ کرم کیمرے کی اجازت دیں یا تصویر اپ لوڈ کریں۔",
         errNetwork: "سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
         errAnalyze: "تصویر کا تجزیہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
         errExplain: "اس وقت وضاحت دستیاب نہیں ہے۔ دوبارہ کوشش کریں۔",
         langToggle: "English",
-        pdfTitle: "لیف گارڈ اے آئی — پتے کی تشخیصی رپورٹ",
+        pdfTitle: "لیف گارڈ اے آئی — پتے کی تشخیصی رپورٹ (محمد حسنین)",
         pdfPlant: "پودے کی قسم",
         pdfCondition: "حالت / بیماری",
         pdfConfidence: "اعتماد کی شرح",
@@ -1271,19 +1216,9 @@
     let lastExplanationLang = null;
     let isValidLeafResult = false;
     let gradViewMode = "both";
-    let cameraStream = null;
 
     function t(key) {
       return I18N[currentLang][key] ?? I18N.en[key];
-    }
-
-    function stopCamera() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach((track) => track.stop());
-        cameraStream = null;
-      }
-      $("cameraVideo").srcObject = null;
-      show($("cameraBox"), false);
     }
 
     function applyTranslations() {
@@ -1417,7 +1352,6 @@
     }
 
     function reset() {
-      stopCamera();
       currentFile = null;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
@@ -1426,7 +1360,6 @@
       show($("previewWrap"), false);
       show($("gradBox"), false);
       $("fileInput").value = "";
-      $("mobileCameraInput").value = "";
       $("analyzeBtn").disabled = true;
       $("clearBtn").disabled = true;
       $("explainBtn").disabled = false;
@@ -1435,7 +1368,6 @@
     }
 
     async function chooseFile(file) {
-      stopCamera();
       setUploadError("");
       clearResultPanels();
 
@@ -1461,54 +1393,7 @@
       show($("previewWrap"), true);
       $("analyzeBtn").disabled = false;
       $("clearBtn").disabled = false;
-
       $("fileInput").value = "";
-      $("mobileCameraInput").value = "";
-    }
-
-    const isTouchOrMobile = () =>
-      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-      (window.matchMedia && window.matchMedia("(max-width: 768px)").matches && navigator.maxTouchPoints > 0);
-
-    async function openCamera() {
-      setUploadError("");
-      if (isTouchOrMobile()) {
-        $("mobileCameraInput").click();
-        return;
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        $("mobileCameraInput").click();
-        return;
-      }
-      try {
-        stopCamera();
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false,
-        });
-        $("cameraVideo").srcObject = cameraStream;
-        show($("cameraBox"), true);
-      } catch {
-        setUploadError(t("errCamera"));
-      }
-    }
-
-    function captureCameraPhoto() {
-      const video = $("cameraVideo");
-      if (!video.videoWidth || !video.videoHeight) return;
-      const canvas = document.createElement("canvas");
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((blob) => {
-        if (!blob) {
-          setUploadError(t("errCamera"));
-          return;
-        }
-        const capturedFile = new File([blob], `camera-leaf-${Date.now()}.jpg`, { type: "image/jpeg" });
-        chooseFile(capturedFile);
-      }, "image/jpeg", 0.92);
     }
 
     function setGradView(mode) {
@@ -1707,10 +1592,10 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     async function requestExplanation(lang) {
@@ -1997,30 +1882,9 @@
       applyTranslations();
     });
 
-    // Upload & Camera triggers
+    // Upload trigger
     $("uploadTriggerBtn").addEventListener("click", () => {
-      stopCamera();
       $("fileInput").click();
-    });
-    $("dropzone").addEventListener("click", () => {
-      stopCamera();
-      $("fileInput").click();
-    });
-    $("dropzone").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        stopCamera();
-        $("fileInput").click();
-      }
-    });
-
-    $("cameraTriggerBtn").addEventListener("click", openCamera);
-    $("capturePhotoBtn").addEventListener("click", captureCameraPhoto);
-    $("closeCameraBtn").addEventListener("click", stopCamera);
-
-    $("mobileCameraInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) chooseFile(file);
     });
 
     // Grad view tabs
@@ -2059,7 +1923,6 @@
     // Analyze
     $("analyzeBtn").addEventListener("click", async () => {
       if (!currentFile) return;
-      stopCamera();
       setUploadError("");
       show($("emptyState"), false);
       show($("result"), false);
