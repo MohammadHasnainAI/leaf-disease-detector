@@ -47,7 +47,6 @@
       line-height: 1.9;
     }
 
-    /* Top Bar */
     header {
       background: var(--forest-dark);
       color: #ffffff;
@@ -132,7 +131,6 @@
       background: rgba(255, 255, 255, 0.24);
     }
 
-    /* Main Container */
     main {
       max-width: 1220px;
       width: 100%;
@@ -141,7 +139,6 @@
       flex: 1;
     }
 
-    /* Compact Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 65%, var(--forest-bright) 100%);
       color: #ffffff;
@@ -204,7 +201,6 @@
       color: #ffffff;
     }
 
-    /* Balanced Workspace Grid */
     .workspace {
       display: grid;
       grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
@@ -266,7 +262,6 @@
       border-color: var(--forest-mid);
     }
 
-    /* Dropzone */
     .dropzone {
       position: relative;
       display: flex;
@@ -323,7 +318,6 @@
       pointer-events: none;
     }
 
-    /* Preview Frame */
     .preview-wrap {
       display: none;
       margin-top: 12px;
@@ -370,7 +364,6 @@
       color: var(--forest-dark);
     }
 
-    /* Aligned Action Row */
     .actions {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -435,7 +428,6 @@
       border: 1px solid #fecdca;
     }
 
-    /* Empty / Loading State */
     .empty-state {
       text-align: center;
       padding: 40px 16px;
@@ -493,7 +485,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Diagnosis Output */
     .result { display: none; }
 
     .diagnosis-banner {
@@ -544,7 +535,6 @@
     .badge.condition-found { background: var(--warn-soft); color: var(--warn); }
     .badge.invalid { background: var(--danger-soft); color: var(--danger); }
 
-    /* Confidence Bar */
     .confidence-box {
       margin-top: 10px;
     }
@@ -580,7 +570,6 @@
       background: linear-gradient(90deg, #b42318, #d97706);
     }
 
-    /* Summary Bar + Clear Button */
     .summary-bar {
       margin-top: 10px;
       padding: 8px 11px;
@@ -635,7 +624,6 @@
       border: 1px solid #f7dec0;
     }
 
-    /* Grad-Style Focus / Region Map Box */
     .grad-box {
       display: none;
       margin-top: 12px;
@@ -736,7 +724,6 @@
       margin: 0 4px;
     }
 
-    /* Top Predictions */
     .sub-heading {
       margin: 12px 0 6px;
       font-size: 0.72rem;
@@ -776,7 +763,6 @@
       white-space: nowrap;
     }
 
-    /* Explanation & PDF Actions */
     .explain-area {
       margin-top: 12px;
       padding-top: 12px;
@@ -831,7 +817,6 @@
       white-space: pre-line;
     }
 
-    /* Footer */
     footer {
       background: var(--forest-dark);
       color: rgba(255, 255, 255, 0.82);
@@ -840,7 +825,6 @@
       font-size: 0.76rem;
     }
 
-    /* Laptop & Tablet */
     @media (max-width: 960px) {
       .workspace {
         grid-template-columns: 1fr;
@@ -851,45 +835,17 @@
       }
     }
 
-    /* Mobile Screen */
     @media (max-width: 600px) {
-      .nav-inner {
-        padding: 8px 12px;
-      }
-      main {
-        padding: 10px 10px 24px;
-      }
-      .hero {
-        padding: 12px 14px;
-        border-radius: 12px;
-      }
-      .hero h1 {
-        font-size: 1.12rem;
-      }
-      .card {
-        padding: 13px;
-        border-radius: 12px;
-      }
-      .grad-grid,
-      .actions,
-      .action-stack {
-        grid-template-columns: 1fr;
-      }
-      .preview {
-        height: 190px;
-      }
-      .grad-pane canvas,
-      .grad-pane img {
-        height: 150px;
-      }
-      button {
-        width: 100%;
-      }
-      .btn-clear-sm,
-      .grad-tab,
-      .lang-btn {
-        width: auto;
-      }
+      .nav-inner { padding: 8px 12px; }
+      main { padding: 10px 10px 24px; }
+      .hero { padding: 12px 14px; border-radius: 12px; }
+      .hero h1 { font-size: 1.12rem; }
+      .card { padding: 13px; border-radius: 12px; }
+      .grad-grid, .actions, .action-stack { grid-template-columns: 1fr; }
+      .preview { height: 190px; }
+      .grad-pane canvas, .grad-pane img { height: 150px; }
+      button { width: 100%; }
+      .btn-clear-sm, .grad-tab, .lang-btn { width: auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -931,7 +887,6 @@
     </div>
 
     <div class="workspace">
-      <!-- Left Card: Upload & Preview -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title" data-i18n="uploadTitle">Leaf Sample</h2>
@@ -948,7 +903,7 @@
         </button>
 
         <div class="dropzone" id="dropzone">
-          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/*">
+          <input type="file" id="fileInput" accept="image/*">
           <span class="upload-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -969,19 +924,18 @@
         </div>
 
         <div class="actions">
-          <button class="btn-primary" id="analyzeBtn" disabled>
+          <button type="button" class="btn-primary" id="analyzeBtn" disabled>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
             <span data-i18n="analyzeBtn">Analyze Leaf</span>
           </button>
-          <button class="btn-secondary" id="clearBtn" disabled data-i18n="clearBtn">Clear</button>
+          <button type="button" class="btn-secondary" id="clearBtn" disabled data-i18n="clearBtn">Clear</button>
         </div>
 
         <div class="message error" id="uploadError" role="alert"></div>
       </section>
 
-      <!-- Right Card: Diagnostic Report -->
       <section class="card" aria-live="polite">
         <div class="card-header">
           <h2 class="card-title" data-i18n="reportTitle">Diagnostic Report</h2>
@@ -1039,7 +993,6 @@
             Moderate confidence: a closer, well-lit photo of a single leaf will give a stronger result.
           </div>
 
-          <!-- Visual Focus / Grad-Style Region Map -->
           <div class="grad-box" id="gradBox">
             <div class="grad-top">
               <h4 class="grad-title" data-i18n="gradTitle">Detected Leaf Region Focus Map (Grad-Style)</h4>
@@ -1072,7 +1025,7 @@
 
           <div class="explain-area">
             <div class="action-stack">
-              <button class="btn-explain" id="explainBtn">
+              <button type="button" class="btn-explain" id="explainBtn">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                 </svg>
@@ -1104,12 +1057,12 @@
   </footer>
 
   <script>
-    const MAX_BYTES = 4 * 1024 * 1024;
-    const TARGET_MAX_DIM = 1280;
-    const TARGET_MAX_BYTES = 1.5 * 1024 * 1024;
-    const MIN_VALID_CONFIDENCE = 50.0;
+    var MAX_BYTES = 4 * 1024 * 1024;
+    var TARGET_MAX_DIM = 1280;
+    var TARGET_MAX_BYTES = 1.5 * 1024 * 1024;
+    var MIN_VALID_CONFIDENCE = 50.0;
 
-    const I18N = {
+    var I18N = {
       en: {
         brandName: "LeafGuard AI",
         navBadge: "38 Classes • 14 Crop Species",
@@ -1155,9 +1108,9 @@
         invalidBadge: "Uncertain / Non-Plant",
         unconfirmedSpecies: "Plant Species Not Confirmed",
         giveClearLeaf: "Please Give a Clear Plant Species Image",
-        normalSummary: (pct) => `${pct}% Normal (Healthy Leaf)`,
-        diseaseSummary: (pct, cond) => `${pct}% Disease Detected (${cond})`,
-        invalidSummary: (pct) => `${pct}% Unreliable Match (No Plant Species Confirmed)`,
+        normalSummary: function(pct) { return pct + "% Normal (Healthy Leaf)"; },
+        diseaseSummary: function(pct, cond) { return pct + "% Disease Detected (" + cond + ")"; },
+        invalidSummary: function(pct) { return pct + "% Unreliable Match (No Plant Species Confirmed)"; },
         errNoFile: "Choose an image file to continue.",
         errBadType: "Please choose a valid image file (JPG, PNG, or WEBP).",
         errEmpty: "This file is empty. Choose another image.",
@@ -1221,9 +1174,9 @@
         invalidBadge: "غیر یقینی / پودا نہیں",
         unconfirmedSpecies: "پودے کی قسم تصدیق شدہ نہیں",
         giveClearLeaf: "براہ کرم پودے کی واضح تصویر دیں",
-        normalSummary: (pct) => `${pct}% نارمل (صحت مند پتہ)`,
-        diseaseSummary: (pct, cond) => `${pct}% بیماری کی نشاندہی (${cond})`,
-        invalidSummary: (pct) => `${pct}% غیر یقینی نتیجہ (پودے کی قسم تصدیق نہیں ہوئی)`,
+        normalSummary: function(pct) { return pct + "% نارمل (صحت مند پتہ)"; },
+        diseaseSummary: function(pct, cond) { return pct + "% بیماری کی نشاندہی (" + cond + ")"; },
+        invalidSummary: function(pct) { return pct + "% غیر یقینی نتیجہ (پودے کی قسم تصدیق نہیں ہوئی)"; },
         errNoFile: "جاری رکھنے کے لیے تصویر منتخب کریں۔",
         errBadType: "براہ کرم درست تصویر (JPG، PNG یا WEBP) منتخب کریں۔",
         errEmpty: "یہ فائل خالی ہے۔ کوئی اور تصویر منتخب کریں۔",
@@ -1244,98 +1197,112 @@
       }
     };
 
-    const $ = (id) => document.getElementById(id);
+    function byId(id) {
+      return document.getElementById(id);
+    }
 
-    let currentLang = "en";
-    let currentFile = null;
-    let previewUrl = null;
-    let lastResult = null;
-    let lastExplanationLang = null;
-    let isValidLeafResult = false;
-    let gradViewMode = "both";
+    var currentLang = "en";
+    var currentFile = null;
+    var previewUrl = null;
+    var lastResult = null;
+    var lastExplanationLang = null;
+    var isValidLeafResult = false;
+    var gradViewMode = "both";
 
     function t(key) {
-      return I18N[currentLang][key] ?? I18N.en[key];
+      var dict = I18N[currentLang] || I18N.en;
+      if (dict[key] !== undefined) return dict[key];
+      return I18N.en[key];
+    }
+
+    function show(el, visible, displayType) {
+      if (!el) return;
+      el.style.display = visible ? (displayType || "block") : "none";
     }
 
     function applyTranslations() {
       document.documentElement.lang = currentLang === "ur" ? "ur" : "en";
       document.documentElement.dir = currentLang === "ur" ? "rtl" : "ltr";
       document.body.classList.toggle("lang-ur", currentLang === "ur");
-      $("langBtn").textContent = t("langToggle");
+      byId("langBtn").textContent = t("langToggle");
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        const val = t(key);
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var key = el.getAttribute("data-i18n");
+        var val = t(key);
         if (typeof val === "string") {
           el.textContent = val;
         }
-      });
+      }
 
       if (lastExplanationLang && lastExplanationLang !== currentLang) {
         resetExplanation();
       }
-
       if (lastResult) {
         renderResult(lastResult);
       }
     }
 
-    function show(el, visible, displayType = "block") {
-      el.style.display = visible ? displayType : "none";
-    }
-
     function setUploadError(message) {
-      $("uploadError").textContent = message;
-      show($("uploadError"), Boolean(message));
+      byId("uploadError").textContent = message || "";
+      show(byId("uploadError"), Boolean(message));
     }
 
     function setExplainError(message) {
-      $("explainError").textContent = message;
-      show($("explainError"), Boolean(message));
+      byId("explainError").textContent = message || "";
+      show(byId("explainError"), Boolean(message));
     }
 
     function basicFileCheck(file) {
       if (!file) return t("errNoFile");
       if (file.size === 0) return t("errEmpty");
-      const isImageMime = file.type && file.type.startsWith("image/");
-      const looksLikeImage = /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(file.name);
+      var isImageMime = file.type && file.type.indexOf("image/") === 0;
+      var looksLikeImage = /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(file.name || "");
       if (!isImageMime && !looksLikeImage) return t("errBadType");
       return "";
     }
 
-    function canvasToBlobWithTimeout(canvas, mime, quality, timeoutMs = 2500) {
-      return new Promise((resolve) => {
-        let done = false;
-        const timer = setTimeout(() => {
+    function canvasToBlobSafe(canvas, mime, quality) {
+      return new Promise(function(resolve) {
+        var done = false;
+        var timer = setTimeout(function() {
           if (!done) {
             done = true;
             resolve(null);
           }
-        }, timeoutMs);
-        canvas.toBlob((blob) => {
+        }, 2500);
+        try {
+          canvas.toBlob(function(blob) {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              resolve(blob);
+            }
+          }, mime, quality);
+        } catch (e) {
           if (!done) {
             done = true;
             clearTimeout(timer);
-            resolve(blob);
+            resolve(null);
           }
-        }, mime, quality);
+        }
       });
     }
 
-    function loadImageWithTimeout(file, timeoutMs = 2500) {
-      return new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file);
-        const img = new Image();
-        let done = false;
-        const timer = setTimeout(() => {
+    function loadImageSafe(file) {
+      return new Promise(function(resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        var done = false;
+        var timer = setTimeout(function() {
           if (!done) {
             done = true;
             URL.revokeObjectURL(url);
             reject(new Error("timeout"));
           }
-        }, timeoutMs);
-        img.onload = () => {
+        }, 2500);
+        img.onload = function() {
           if (!done) {
             done = true;
             clearTimeout(timer);
@@ -1343,7 +1310,7 @@
             resolve(img);
           }
         };
-        img.onerror = () => {
+        img.onerror = function() {
           if (!done) {
             done = true;
             clearTimeout(timer);
@@ -1358,55 +1325,56 @@
     async function resizeImageIfNeeded(file) {
       if (file.size <= TARGET_MAX_BYTES) return file;
       try {
-        const img = await loadImageWithTimeout(file);
-        let { width, height } = img;
+        var img = await loadImageSafe(file);
+        var width = img.width;
+        var height = img.height;
         if (!width || !height) return file;
 
-        const maxSide = Math.max(width, height);
+        var maxSide = Math.max(width, height);
         if (maxSide > TARGET_MAX_DIM) {
-          const scale = TARGET_MAX_DIM / maxSide;
+          var scale = TARGET_MAX_DIM / maxSide;
           width = Math.max(1, Math.round(width * scale));
           height = Math.max(1, Math.round(height * scale));
         }
 
-        const canvas = document.createElement("canvas");
+        var canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext("2d");
+        var ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
 
-        let quality = 0.85;
-        let blob = await canvasToBlobWithTimeout(canvas, "image/jpeg", quality);
+        var quality = 0.85;
+        var blob = await canvasToBlobSafe(canvas, "image/jpeg", quality);
         while (blob && blob.size > TARGET_MAX_BYTES && quality > 0.5) {
-          quality -= 0.12;
-          blob = await canvasToBlobWithTimeout(canvas, "image/jpeg", quality);
+          quality = quality - 0.12;
+          blob = await canvasToBlobSafe(canvas, "image/jpeg", quality);
         }
 
         if (!blob || blob.size >= file.size) return file;
-        const baseName = file.name.replace(/\.[^.]+$/, "") || "leaf";
-        return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
-      } catch {
+        var baseName = (file.name || "leaf").replace(/\.[^.]+$/, "") || "leaf";
+        return new File([blob], baseName + ".jpg", { type: "image/jpeg" });
+      } catch (e) {
         return file;
       }
     }
 
     function networkMessage(err) {
       if (err instanceof TypeError) return t("errNetwork");
-      return err.message || t("errAnalyze");
+      return (err && err.message) || t("errAnalyze");
     }
 
     async function readJson(res) {
       try {
         return await res.json();
-      } catch {
+      } catch (e) {
         return {};
       }
     }
 
     function resetExplanation() {
-      $("explanation").textContent = "";
+      byId("explanation").textContent = "";
       lastExplanationLang = null;
-      show($("explanation"), false);
+      show(byId("explanation"), false);
       setExplainError("");
     }
 
@@ -1414,10 +1382,10 @@
       lastResult = null;
       lastExplanationLang = null;
       isValidLeafResult = false;
-      show($("explainBlockedNote"), false);
-      show($("loading"), false);
-      show($("result"), false);
-      show($("emptyState"), true);
+      show(byId("explainBlockedNote"), false);
+      show(byId("loading"), false);
+      show(byId("result"), false);
+      show(byId("emptyState"), true);
       resetExplanation();
     }
 
@@ -1425,14 +1393,14 @@
       currentFile = null;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
-      $("preview").removeAttribute("src");
-      $("gradOrigImg").removeAttribute("src");
-      show($("previewWrap"), false);
-      show($("gradBox"), false);
-      $("fileInput").value = "";
-      $("analyzeBtn").disabled = true;
-      $("clearBtn").disabled = true;
-      $("explainBtn").disabled = false;
+      byId("preview").removeAttribute("src");
+      byId("gradOrigImg").removeAttribute("src");
+      show(byId("previewWrap"), false);
+      show(byId("gradBox"), false);
+      byId("fileInput").value = "";
+      byId("analyzeBtn").disabled = true;
+      byId("clearBtn").disabled = true;
+      byId("explainBtn").disabled = false;
       setUploadError("");
       clearResultPanels();
     }
@@ -1445,66 +1413,64 @@
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       currentFile = fileToUse;
       previewUrl = URL.createObjectURL(currentFile);
-      $("preview").src = previewUrl;
-      $("gradOrigImg").src = previewUrl;
-      $("fileName").textContent = currentFile.name;
-      $("fileSize").textContent = Math.max(1, Math.round(currentFile.size / 1024)) + " KB";
-      show($("previewWrap"), true, "flex");
-      $("analyzeBtn").disabled = false;
-      $("clearBtn").disabled = false;
+      byId("preview").src = previewUrl;
+      byId("gradOrigImg").src = previewUrl;
+      byId("fileName").textContent = currentFile.name || "leaf.jpg";
+      byId("fileSize").textContent = Math.max(1, Math.round(currentFile.size / 1024)) + " KB";
+      show(byId("previewWrap"), true, "flex");
+      byId("analyzeBtn").disabled = false;
+      byId("clearBtn").disabled = false;
     }
 
     async function chooseFile(file) {
       setUploadError("");
       clearResultPanels();
 
-      const problem = basicFileCheck(file);
+      var problem = basicFileCheck(file);
       if (problem) {
         setUploadError(problem);
         return;
       }
 
-      // Show the selected image right away so the user always sees it received
       applySelectedFile(file);
 
-      // Resize large photos in the background and update if smaller
       if (file.size > TARGET_MAX_BYTES) {
-        const resized = await resizeImageIfNeeded(file);
+        var resized = await resizeImageIfNeeded(file);
         if (currentFile === file && resized && resized !== file) {
           applySelectedFile(resized);
         }
       }
 
-      $("fileInput").value = "";
+      byId("fileInput").value = "";
     }
 
     function setGradView(mode) {
       gradViewMode = mode;
-      $("tabBoth").classList.toggle("active", mode === "both");
-      $("tabHeat").classList.toggle("active", mode === "heat");
-      $("tabOrig").classList.toggle("active", mode === "orig");
+      byId("tabBoth").classList.toggle("active", mode === "both");
+      byId("tabHeat").classList.toggle("active", mode === "heat");
+      byId("tabOrig").classList.toggle("active", mode === "orig");
 
-      const grid = $("gradGrid");
+      var grid = byId("gradGrid");
       grid.classList.toggle("single-view", mode !== "both");
-      show($("origPane"), mode === "both" || mode === "orig");
-      show($("heatPane"), mode === "both" || mode === "heat");
+      show(byId("origPane"), mode === "both" || mode === "orig");
+      show(byId("heatPane"), mode === "both" || mode === "heat");
     }
 
     function heatColor(v) {
-      const clamped = Math.max(0, Math.min(1, v));
-      let r = 0, g = 0, b = 0;
+      var clamped = Math.max(0, Math.min(1, v));
+      var r = 0, g = 0, b = 0, k = 0;
       if (clamped < 0.35) {
-        const k = clamped / 0.35;
+        k = clamped / 0.35;
         r = 30;
         g = Math.round(90 + 130 * k);
         b = Math.round(230 - 90 * k);
       } else if (clamped < 0.7) {
-        const k = (clamped - 0.35) / 0.35;
+        k = (clamped - 0.35) / 0.35;
         r = Math.round(30 + 225 * k);
         g = Math.round(220 + 25 * k);
         b = Math.round(140 - 110 * k);
       } else {
-        const k = (clamped - 0.7) / 0.3;
+        k = (clamped - 0.7) / 0.3;
         r = 250;
         g = Math.round(245 - 195 * k);
         b = 30;
@@ -1514,124 +1480,123 @@
 
     function renderGradFocusMap(imgSrc) {
       if (!imgSrc) return;
-      const img = new Image();
-      img.onload = () => {
-        const w = 160;
-        const h = 160;
-        const workCanvas = document.createElement("canvas");
+      var img = new Image();
+      img.onload = function() {
+        var w = 160;
+        var h = 160;
+        var workCanvas = document.createElement("canvas");
         workCanvas.width = w;
         workCanvas.height = h;
-        const wCtx = workCanvas.getContext("2d");
+        var wCtx = workCanvas.getContext("2d");
         wCtx.drawImage(img, 0, 0, w, h);
-        const srcData = wCtx.getImageData(0, 0, w, h).data;
+        var srcData = wCtx.getImageData(0, 0, w, h).data;
 
-        const heat = new Float32Array(w * h);
-        let maxVal = 1e-5;
-        for (let y = 1; y < h - 1; y++) {
-          for (let x = 1; x < w - 1; x++) {
-            const idx = (y * w + x) * 4;
-            const lIdx = (y * w + (x - 1)) * 4;
-            const rIdx = (y * w + (x + 1)) * 4;
-            const uIdx = ((y - 1) * w + x) * 4;
-            const dIdx = ((y + 1) * w + x) * 4;
+        var heat = new Float32Array(w * h);
+        var maxVal = 1e-5;
+        for (var y = 1; y < h - 1; y++) {
+          for (var x = 1; x < w - 1; x++) {
+            var lIdx = (y * w + (x - 1)) * 4;
+            var rIdx = (y * w + (x + 1)) * 4;
+            var uIdx = ((y - 1) * w + x) * 4;
+            var dIdx = ((y + 1) * w + x) * 4;
 
-            const dx = Math.abs(srcData[rIdx] - srcData[lIdx]) +
-                       Math.abs(srcData[rIdx + 1] - srcData[lIdx + 1]) +
-                       Math.abs(srcData[rIdx + 2] - srcData[lIdx + 2]);
-            const dy = Math.abs(srcData[dIdx] - srcData[uIdx]) +
-                       Math.abs(srcData[dIdx + 1] - srcData[uIdx + 1]) +
-                       Math.abs(srcData[dIdx + 2] - srcData[uIdx + 2]);
+            var dx = Math.abs(srcData[rIdx] - srcData[lIdx]) +
+                     Math.abs(srcData[rIdx + 1] - srcData[lIdx + 1]) +
+                     Math.abs(srcData[rIdx + 2] - srcData[lIdx + 2]);
+            var dy = Math.abs(srcData[dIdx] - srcData[uIdx]) +
+                     Math.abs(srcData[dIdx + 1] - srcData[uIdx + 1]) +
+                     Math.abs(srcData[dIdx + 2] - srcData[uIdx + 2]);
 
-            const cx = (x - w / 2) / (w / 2);
-            const cy = (y - h / 2) / (h / 2);
-            const centerWeight = Math.max(0.35, 1.0 - 0.35 * (cx * cx + cy * cy));
-            const val = ((dx + dy) / 6.0) * centerWeight;
+            var cx = (x - w / 2) / (w / 2);
+            var cy = (y - h / 2) / (h / 2);
+            var centerWeight = Math.max(0.35, 1.0 - 0.35 * (cx * cx + cy * cy));
+            var val = ((dx + dy) / 6.0) * centerWeight;
             heat[y * w + x] = val;
             if (val > maxVal) maxVal = val;
           }
         }
 
-        const smooth = new Float32Array(w * h);
-        const rad = 7;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            let sum = 0;
-            let count = 0;
-            for (let ky = -rad; ky <= rad; ky += 2) {
-              const ny = y + ky;
+        var smooth = new Float32Array(w * h);
+        var rad = 7;
+        for (var sy = 0; sy < h; sy++) {
+          for (var sx = 0; sx < w; sx++) {
+            var sum = 0;
+            var count = 0;
+            for (var ky = -rad; ky <= rad; ky += 2) {
+              var ny = sy + ky;
               if (ny < 0 || ny >= h) continue;
-              for (let kx = -rad; kx <= rad; kx += 2) {
-                const nx = x + kx;
+              for (var kx = -rad; kx <= rad; kx += 2) {
+                var nx = sx + kx;
                 if (nx < 0 || nx >= w) continue;
                 sum += heat[ny * w + nx] / maxVal;
                 count++;
               }
             }
-            smooth[y * w + x] = Math.min(1, (sum / Math.max(1, count)) * 1.45);
+            smooth[sy * w + sx] = Math.min(1, (sum / Math.max(1, count)) * 1.45);
           }
         }
 
-        const outCanvas = $("gradCanvas");
+        var outCanvas = byId("gradCanvas");
         outCanvas.width = w;
         outCanvas.height = h;
-        const outCtx = outCanvas.getContext("2d");
+        var outCtx = outCanvas.getContext("2d");
         outCtx.drawImage(img, 0, 0, w, h);
-        const outImg = outCtx.getImageData(0, 0, w, h);
-        const outData = outImg.data;
+        var outImg = outCtx.getImageData(0, 0, w, h);
+        var outData = outImg.data;
 
-        for (let i = 0; i < w * h; i++) {
-          const v = smooth[i];
-          const [hr, hg, hb] = heatColor(v);
-          const alpha = Math.min(0.68, v * 0.72);
-          const p = i * 4;
-          outData[p] = Math.round(outData[p] * (1 - alpha) + hr * alpha);
-          outData[p + 1] = Math.round(outData[p + 1] * (1 - alpha) + hg * alpha);
-          outData[p + 2] = Math.round(outData[p + 2] * (1 - alpha) + hb * alpha);
+        for (var i = 0; i < w * h; i++) {
+          var v = smooth[i];
+          var rgb = heatColor(v);
+          var alpha = Math.min(0.68, v * 0.72);
+          var p = i * 4;
+          outData[p] = Math.round(outData[p] * (1 - alpha) + rgb[0] * alpha);
+          outData[p + 1] = Math.round(outData[p + 1] * (1 - alpha) + rgb[1] * alpha);
+          outData[p + 2] = Math.round(outData[p + 2] * (1 - alpha) + rgb[2] * alpha);
         }
         outCtx.putImageData(outImg, 0, 0);
-        show($("gradBox"), true);
+        show(byId("gradBox"), true);
         setGradView(gradViewMode);
       };
       img.src = imgSrc;
     }
 
     function renderResult(data) {
-      const pctNum = Math.max(0, Math.min(100, Number(data.confidence)));
-      const pctStr = pctNum.toFixed(1);
-      const hasPlantSpecies = Boolean(data.plant && String(data.plant).trim().length > 0);
-      const isUncertain = !hasPlantSpecies || Boolean(data.low_confidence) || pctNum < MIN_VALID_CONFIDENCE;
+      var pctNum = Math.max(0, Math.min(100, Number(data.confidence)));
+      var pctStr = pctNum.toFixed(1);
+      var hasPlantSpecies = Boolean(data.plant && String(data.plant).trim().length > 0);
+      var isUncertain = !hasPlantSpecies || Boolean(data.low_confidence) || pctNum < MIN_VALID_CONFIDENCE;
       isValidLeafResult = !isUncertain;
 
-      const banner = $("diagnosisBanner");
-      const badge = $("badge");
-      const summaryText = $("summaryText");
-      const barFill = $("barFill");
+      var banner = byId("diagnosisBanner");
+      var badge = byId("badge");
+      var summaryText = byId("summaryText");
+      var barFill = byId("barFill");
 
-      $("confidenceValue").textContent = pctStr + "%";
+      byId("confidenceValue").textContent = pctStr + "%";
       barFill.style.width = pctStr + "%";
 
       if (isUncertain) {
         banner.classList.add("is-invalid");
         barFill.classList.add("is-low");
-        $("plantName").textContent = t("unconfirmedSpecies");
-        $("condition").textContent = t("giveClearLeaf");
+        byId("plantName").textContent = t("unconfirmedSpecies");
+        byId("condition").textContent = t("giveClearLeaf");
         badge.textContent = t("invalidBadge");
         badge.className = "badge invalid";
 
         summaryText.textContent = t("invalidSummary")(pctStr);
         summaryText.className = "summary-text is-invalid";
 
-        show($("invalidNote"), true);
-        show($("lowNote"), false);
-        show($("gradBox"), false);
-        $("explainBtn").disabled = true;
-        show($("explainBlockedNote"), true);
+        show(byId("invalidNote"), true);
+        show(byId("lowNote"), false);
+        show(byId("gradBox"), false);
+        byId("explainBtn").disabled = true;
+        show(byId("explainBlockedNote"), true);
       } else {
         banner.classList.remove("is-invalid");
         barFill.classList.remove("is-low");
-        const condLabel = data.status || data.label;
-        $("plantName").textContent = data.plant;
-        $("condition").textContent = condLabel;
+        var condLabel = data.status || data.label;
+        byId("plantName").textContent = data.plant;
+        byId("condition").textContent = condLabel;
 
         if (data.is_healthy) {
           badge.textContent = t("healthyBadge");
@@ -1645,53 +1610,55 @@
           summaryText.className = "summary-text is-disease";
         }
 
-        show($("invalidNote"), false);
-        show($("lowNote"), pctNum < 70);
-        $("explainBtn").disabled = false;
-        show($("explainBlockedNote"), false);
+        show(byId("invalidNote"), false);
+        show(byId("lowNote"), pctNum < 70);
+        byId("explainBtn").disabled = false;
+        show(byId("explainBlockedNote"), false);
         if (previewUrl) {
           renderGradFocusMap(previewUrl);
         }
       }
 
-      const list = $("otherList");
+      var list = byId("otherList");
       list.innerHTML = "";
-      const others = (data.top || []).slice(1);
-      others.forEach((item) => {
-        const li = document.createElement("li");
-        const name = document.createElement("span");
-        name.textContent = item.plant ? `${item.plant} (${item.status})` : item.status;
-        const score = document.createElement("span");
+      var others = (data.top || []).slice(1);
+      for (var i = 0; i < others.length; i++) {
+        var item = others[i];
+        var li = document.createElement("li");
+        var name = document.createElement("span");
+        name.textContent = item.plant ? (item.plant + " (" + item.status + ")") : item.status;
+        var score = document.createElement("span");
         score.textContent = Number(item.confidence).toFixed(1) + "%";
-        li.append(name, score);
+        li.appendChild(name);
+        li.appendChild(score);
         list.appendChild(li);
-      });
-      show($("otherWrap"), others.length > 0);
+      }
+      show(byId("otherWrap"), others.length > 0);
 
-      show($("emptyState"), false);
-      show($("result"), true);
+      show(byId("emptyState"), false);
+      show(byId("result"), true);
     }
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     async function requestExplanation(lang) {
       if (!lastResult || !isValidLeafResult) return "";
-      const res = await fetch("/api/explain", {
+      var res = await fetch("/api/explain", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           label: lastResult.label,
           confidence: lastResult.confidence,
-          language: lang,
-        }),
+          language: lang
+        })
       });
-      const data = await readJson(res);
+      var data = await readJson(res);
       if (!res.ok) throw new Error(data.error || t("errExplain"));
       return data.explanation || "";
     }
@@ -1699,24 +1666,24 @@
     async function generatePdfReport() {
       if (!lastResult) return;
 
-      const isUr = currentLang === "ur";
-      const pct = Number(lastResult.confidence).toFixed(1);
-      const plant = lastResult.plant || t("unconfirmedSpecies");
-      const condition = lastResult.status || lastResult.label || "";
-      const summary = $("summaryText").textContent || "";
+      var isUr = currentLang === "ur";
+      var pct = Number(lastResult.confidence).toFixed(1);
+      var plant = lastResult.plant || t("unconfirmedSpecies");
+      var condition = lastResult.status || lastResult.label || "";
+      var summary = byId("summaryText").textContent || "";
 
-      let explanationText = $("explanation").textContent.trim();
+      var explanationText = byId("explanation").textContent.trim();
       if (isValidLeafResult && (!explanationText || lastExplanationLang !== currentLang)) {
-        const pdfBtn = $("pdfBtn");
+        var pdfBtn = byId("pdfBtn");
         pdfBtn.disabled = true;
         try {
           explanationText = await requestExplanation(currentLang);
           if (explanationText) {
-            $("explanation").textContent = explanationText;
+            byId("explanation").textContent = explanationText;
             lastExplanationLang = currentLang;
-            show($("explanation"), true);
+            show(byId("explanation"), true);
           }
-        } catch {
+        } catch (e) {
           explanationText = "";
         } finally {
           pdfBtn.disabled = false;
@@ -1727,323 +1694,147 @@
         explanationText = t("pdfNoExplain");
       }
 
-      const alts = Array.from($("otherList").querySelectorAll("li"))
-        .slice(0, 3)
-        .map((li) => `<li><span>${escapeHtml(li.children[0].textContent)}</span><strong>${escapeHtml(li.children[1].textContent)}</strong></li>`)
-        .join("");
+      var altNodes = Array.prototype.slice.call(byId("otherList").querySelectorAll("li"), 0, 3);
+      var alts = altNodes.map(function(li) {
+        return "<li><span>" + escapeHtml(li.children[0].textContent) + "</span><strong>" + escapeHtml(li.children[1].textContent) + "</strong></li>";
+      }).join("");
 
-      let gradDataUrl = "";
+      var gradDataUrl = "";
       try {
-        gradDataUrl = $("gradCanvas").toDataURL("image/png");
-      } catch {
+        gradDataUrl = byId("gradCanvas").toDataURL("image/png");
+      } catch (e) {
         gradDataUrl = "";
       }
 
-      const win = window.open("", "_blank", "width=820,height=920");
+      var win = window.open("", "_blank", "width=820,height=920");
       if (!win) {
         window.print();
         return;
       }
 
-      const fontFamily = isUr
-        ? `"Noto Nastaliq Urdu", "Plus Jakarta Sans", Arial, sans-serif`
-        : `"Plus Jakarta Sans", Arial, sans-serif`;
+      var fontFamily = isUr
+        ? '"Noto Nastaliq Urdu", "Plus Jakarta Sans", Arial, sans-serif'
+        : '"Plus Jakarta Sans", Arial, sans-serif';
 
-      win.document.write(`<!DOCTYPE html>
-<html lang="${isUr ? "ur" : "en"}" dir="${isUr ? "rtl" : "ltr"}">
-<head>
-  <meta charset="UTF-8">
-  <title>${escapeHtml(t("pdfTitle"))}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    @page {
-      size: A4 portrait;
-      margin: 12mm;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: ${fontFamily};
-      margin: 0;
-      padding: 0;
-      color: #122117;
-      background: #ffffff;
-      font-size: ${isUr ? "13px" : "12.5px"};
-      line-height: ${isUr ? "1.8" : "1.45"};
-    }
-    .sheet {
-      max-width: 100%;
-      border: 1px solid #d5e0d8;
-      border-radius: 10px;
-      padding: 16px 18px;
-      background: #ffffff;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #143820;
-    }
-    .header h1 {
-      margin: 0;
-      font-size: ${isUr ? "18px" : "17px"};
-      color: #143820;
-      font-weight: 700;
-    }
-    .date-tag {
-      font-size: 11px;
-      color: #55685c;
-      white-space: nowrap;
-    }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .metric-card {
-      background: #f5f9f6;
-      border: 1px solid #dce6df;
-      border-radius: 8px;
-      padding: 9px 12px;
-    }
-    .metric-label {
-      display: block;
-      font-size: 11px;
-      color: #55685c;
-      margin-bottom: 2px;
-    }
-    .metric-val {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #143820;
-    }
-    .section {
-      border: 1px solid #dce6df;
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      background: #fafcfb;
-    }
-    .section-title {
-      margin: 0 0 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #143820;
-    }
-    .imgs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .img-box {
-      text-align: center;
-      background: #ffffff;
-      border: 1px solid #dce6df;
-      border-radius: 8px;
-      padding: 6px;
-    }
-    .img-box img {
-      display: block;
-      max-width: 100%;
-      height: 145px;
-      margin: 0 auto 4px;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-    .img-cap {
-      font-size: 11px;
-      color: #55685c;
-      font-weight: 600;
-    }
-    .alt-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .alt-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px solid #e7efe9;
-      font-size: 12px;
-    }
-    .alt-list li:last-child {
-      border-bottom: 0;
-    }
-    .explain-text {
-      margin: 0;
-      white-space: pre-line;
-      color: #122117;
-    }
-    .footer {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #dce6df;
-      font-size: 10.5px;
-      color: #55685c;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
-  <div class="sheet">
-    <div class="header">
-      <h1>${escapeHtml(t("pdfTitle"))}</h1>
-      <span class="date-tag">${escapeHtml(new Date().toLocaleString())}</span>
-    </div>
-
-    <div class="metrics-grid">
-      <div class="metric-card">
-        <span class="metric-label">${escapeHtml(t("pdfPlant"))}</span>
-        <span class="metric-val">${escapeHtml(plant)}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">${escapeHtml(t("pdfCondition"))}</span>
-        <span class="metric-val">${escapeHtml(condition)}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">${escapeHtml(t("pdfConfidence"))}</span>
-        <span class="metric-val">${escapeHtml(pct)}%</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">${escapeHtml(t("pdfSummary"))}</span>
-        <span class="metric-val">${escapeHtml(summary)}</span>
-      </div>
-    </div>
-
-    ${(previewUrl || gradDataUrl) ? `
-    <div class="section">
-      <h2 class="section-title">${escapeHtml(t("pdfImages"))}</h2>
-      <div class="imgs">
-        ${previewUrl ? `
-        <div class="img-box">
-          <img src="${previewUrl}" alt="${escapeHtml(t("origCaption"))}">
-          <div class="img-cap">${escapeHtml(t("origCaption"))}</div>
-        </div>` : ""}
-        ${gradDataUrl && isValidLeafResult ? `
-        <div class="img-box">
-          <img src="${gradDataUrl}" alt="${escapeHtml(t("heatCaption"))}">
-          <div class="img-cap">${escapeHtml(t("heatCaption"))}</div>
-        </div>` : ""}
-      </div>
-    </div>` : ""}
-
-    ${alts ? `
-    <div class="section">
-      <h2 class="section-title">${escapeHtml(t("pdfAlts"))}</h2>
-      <ul class="alt-list">${alts}</ul>
-    </div>` : ""}
-
-    <div class="section">
-      <h2 class="section-title">${escapeHtml(t("pdfExplain"))}</h2>
-      <p class="explain-text">${escapeHtml(explanationText)}</p>
-    </div>
-
-    <div class="footer">${escapeHtml(t("footerNote"))}</div>
-  </div>
-  <script>
-    window.onload = () => {
-      setTimeout(() => {
-        window.print();
-      }, 300);
-    };
-  <\/script>
-</body>
-</html>`);
+      win.document.write(
+        '<!DOCTYPE html><html lang="' + (isUr ? "ur" : "en") + '" dir="' + (isUr ? "rtl" : "ltr") + '"><head><meta charset="UTF-8">' +
+        "<title>" + escapeHtml(t("pdfTitle")) + "</title>" +
+        '<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">' +
+        "<style>@page{size:A4 portrait;margin:12mm;}*{box-sizing:border-box;}body{font-family:" + fontFamily + ";margin:0;padding:0;color:#122117;background:#fff;font-size:" + (isUr ? "13px" : "12.5px") + ";line-height:" + (isUr ? "1.8" : "1.45") + ";}" +
+        ".sheet{border:1px solid #d5e0d8;border-radius:10px;padding:16px 18px;}" +
+        ".header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid #143820;}" +
+        ".header h1{margin:0;font-size:" + (isUr ? "18px" : "17px") + ";color:#143820;}" +
+        ".metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;}" +
+        ".metric-card{background:#f5f9f6;border:1px solid #dce6df;border-radius:8px;padding:9px 12px;}" +
+        ".metric-label{display:block;font-size:11px;color:#55685c;margin-bottom:2px;}" +
+        ".metric-val{font-size:13.5px;font-weight:700;color:#143820;}" +
+        ".section{border:1px solid #dce6df;border-radius:8px;padding:10px 12px;margin-bottom:12px;background:#fafcfb;}" +
+        ".section-title{margin:0 0 6px;font-size:12px;font-weight:700;color:#143820;}" +
+        ".imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}" +
+        ".img-box{text-align:center;background:#fff;border:1px solid #dce6df;border-radius:8px;padding:6px;}" +
+        ".img-box img{display:block;max-width:100%;height:145px;margin:0 auto 4px;object-fit:contain;}" +
+        ".alt-list{margin:0;padding:0;list-style:none;}" +
+        ".alt-list li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e7efe9;font-size:12px;}" +
+        ".explain-text{margin:0;white-space:pre-line;}" +
+        ".footer{margin-top:10px;padding-top:8px;border-top:1px solid #dce6df;font-size:10.5px;color:#55685c;text-align:center;}" +
+        "</style></head><body><div class='sheet'>" +
+        "<div class='header'><h1>" + escapeHtml(t("pdfTitle")) + "</h1><span>" + escapeHtml(new Date().toLocaleString()) + "</span></div>" +
+        "<div class='metrics-grid'>" +
+        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfPlant")) + "</span><span class='metric-val'>" + escapeHtml(plant) + "</span></div>" +
+        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfCondition")) + "</span><span class='metric-val'>" + escapeHtml(condition) + "</span></div>" +
+        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfConfidence")) + "</span><span class='metric-val'>" + escapeHtml(pct) + "%</span></div>" +
+        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfSummary")) + "</span><span class='metric-val'>" + escapeHtml(summary) + "</span></div>" +
+        "</div>" +
+        ((previewUrl || gradDataUrl) ? ("<div class='section'><h2 class='section-title'>" + escapeHtml(t("pdfImages")) + "</h2><div class='imgs'>" +
+          (previewUrl ? ("<div class='img-box'><img src='" + previewUrl + "'><div>" + escapeHtml(t("origCaption")) + "</div></div>") : "") +
+          ((gradDataUrl && isValidLeafResult) ? ("<div class='img-box'><img src='" + gradDataUrl + "'><div>" + escapeHtml(t("heatCaption")) + "</div></div>") : "") +
+        "</div></div>") : "") +
+        (alts ? ("<div class='section'><h2 class='section-title'>" + escapeHtml(t("pdfAlts")) + "</h2><ul class='alt-list'>" + alts + "</ul></div>") : "") +
+        "<div class='section'><h2 class='section-title'>" + escapeHtml(t("pdfExplain")) + "</h2><p class='explain-text'>" + escapeHtml(explanationText) + "</p></div>" +
+        "<div class='footer'>" + escapeHtml(t("footerNote")) + "</div>" +
+        "</div><script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>"
+      );
       win.document.close();
     }
 
-    // Language toggle
-    $("langBtn").addEventListener("click", () => {
+    byId("langBtn").addEventListener("click", function() {
       currentLang = currentLang === "en" ? "ur" : "en";
       applyTranslations();
     });
 
-    // Upload trigger
-    $("uploadTriggerBtn").addEventListener("click", () => {
-      $("fileInput").click();
+    byId("uploadTriggerBtn").addEventListener("click", function() {
+      byId("fileInput").click();
     });
 
-    // Grad view tabs
-    $("tabBoth").addEventListener("click", () => setGradView("both"));
-    $("tabHeat").addEventListener("click", () => setGradView("heat"));
-    $("tabOrig").addEventListener("click", () => setGradView("orig"));
+    byId("tabBoth").addEventListener("click", function() { setGradView("both"); });
+    byId("tabHeat").addEventListener("click", function() { setGradView("heat"); });
+    byId("tabOrig").addEventListener("click", function() { setGradView("orig"); });
+    byId("pdfBtn").addEventListener("click", generatePdfReport);
 
-    // PDF button
-    $("pdfBtn").addEventListener("click", generatePdfReport);
-
-    // Drag and drop
-    const dropzone = $("dropzone");
-    ["dragenter", "dragover"].forEach((evt) =>
-      dropzone.addEventListener(evt, (e) => {
+    var dropzone = byId("dropzone");
+    ["dragenter", "dragover"].forEach(function(evt) {
+      dropzone.addEventListener(evt, function(e) {
         e.preventDefault();
         dropzone.classList.add("is-dragging");
-      })
-    );
-    ["dragleave", "drop"].forEach((evt) =>
-      dropzone.addEventListener(evt, (e) => {
+      });
+    });
+    ["dragleave", "drop"].forEach(function(evt) {
+      dropzone.addEventListener(evt, function(e) {
         e.preventDefault();
         dropzone.classList.remove("is-dragging");
-      })
-    );
-    dropzone.addEventListener("drop", (e) => {
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      });
+    });
+    dropzone.addEventListener("drop", function(e) {
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (file) chooseFile(file);
     });
-    $("fileInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
+    byId("fileInput").addEventListener("change", function(e) {
+      var file = e.target.files && e.target.files[0];
       if (file) chooseFile(file);
     });
-    $("clearBtn").addEventListener("click", reset);
-    $("resultClearBtn").addEventListener("click", reset);
+    byId("clearBtn").addEventListener("click", reset);
+    byId("resultClearBtn").addEventListener("click", reset);
 
-    // Analyze
-    $("analyzeBtn").addEventListener("click", async () => {
+    byId("analyzeBtn").addEventListener("click", async function() {
       if (!currentFile) return;
       setUploadError("");
-      show($("emptyState"), false);
-      show($("result"), false);
+      show(byId("emptyState"), false);
+      show(byId("result"), false);
       resetExplanation();
-      $("analyzeBtn").disabled = true;
-      show($("loading"), true);
+      byId("analyzeBtn").disabled = true;
+      show(byId("loading"), true);
 
       try {
-        const form = new FormData();
+        var form = new FormData();
         form.append("file", currentFile);
-        const res = await fetch("/api/predict", { method: "POST", body: form });
-        const data = await readJson(res);
+        var res = await fetch("/api/predict", { method: "POST", body: form });
+        var data = await readJson(res);
         if (!res.ok) throw new Error(data.error || t("errAnalyze"));
         lastResult = data;
         renderResult(data);
       } catch (err) {
-        show($("emptyState"), true);
+        show(byId("emptyState"), true);
         setUploadError(networkMessage(err));
       } finally {
-        show($("loading"), false);
-        $("analyzeBtn").disabled = false;
+        show(byId("loading"), false);
+        byId("analyzeBtn").disabled = false;
       }
     });
 
-    // Explain
-    $("explainBtn").addEventListener("click", async () => {
+    byId("explainBtn").addEventListener("click", async function() {
       if (!lastResult || !isValidLeafResult) return;
-      const btn = $("explainBtn");
-      const labelSpan = btn.querySelector("[data-i18n='explainBtn']");
-      const requestedLang = currentLang;
+      var btn = byId("explainBtn");
+      var labelSpan = btn.querySelector("[data-i18n='explainBtn']");
+      var requestedLang = currentLang;
       btn.disabled = true;
       if (labelSpan) labelSpan.textContent = t("explainingBtn");
       resetExplanation();
 
       try {
-        const explanation = await requestExplanation(requestedLang);
-        $("explanation").textContent = explanation;
+        var explanation = await requestExplanation(requestedLang);
+        byId("explanation").textContent = explanation;
         lastExplanationLang = requestedLang;
-        show($("explanation"), true);
+        show(byId("explanation"), true);
       } catch (err) {
         setExplainError(networkMessage(err));
       } finally {
