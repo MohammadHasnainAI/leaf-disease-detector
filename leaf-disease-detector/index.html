@@ -1061,7 +1061,7 @@
     var TARGET_MAX_DIM = 1280;
     var TARGET_MAX_BYTES = 1.5 * 1024 * 1024;
     var MIN_VALID_CONFIDENCE = 50.0;
-    var MIN_LEAF_SCORE = 0.24;
+    var MIN_LEAF_SCORE = 0.16;
 
     var I18N = {
       en: {
@@ -1327,7 +1327,7 @@
     function computeLeafLikenessFromUrl(imgSrc) {
       return new Promise(function(resolve) {
         if (!imgSrc) {
-          resolve(0.0);
+          resolve(1.0);
           return;
         }
         var img = new Image();
@@ -1335,7 +1335,7 @@
         var timer = setTimeout(function() {
           if (!done) {
             done = true;
-            resolve(0.5);
+            resolve(1.0);
           }
         }, 2000);
 
@@ -1355,6 +1355,7 @@
 
             var total = w * h;
             var greenOrOlive = 0;
+            var satSum = 0;
             var edgeSum = 0;
 
             for (var y = 0; y < h; y++) {
@@ -1364,8 +1365,12 @@
                 var g = data[idx + 1];
                 var b = data[idx + 2];
 
-                var isGreenDominant = (g > r + 6) && (g > b + 6) && (g > 35);
-                var isOliveOrChlorotic = (g >= r - 10) && (r >= 45) && (g >= 45) && (b < Math.min(r, g) * 0.78);
+                var maxC = Math.max(r, g, b);
+                var minC = Math.min(r, g, b);
+                satSum += (maxC - minC);
+
+                var isGreenDominant = (g > r + 4) && (g > b + 4) && (g > 22);
+                var isOliveOrChlorotic = (g >= r - 12) && (r >= 28) && (g >= 28) && (b < Math.min(r, g) * 0.82);
                 if (isGreenDominant || isOliveOrChlorotic) {
                   greenOrOlive++;
                 }
@@ -1377,13 +1382,19 @@
               }
             }
 
+            var avgSat = satSum / total;
+            if (avgSat < 18) {
+              resolve(1.0);
+              return;
+            }
+
             var foliageRatio = greenOrOlive / total;
             var avgEdge = edgeSum / (total * 3);
-            var busyPenalty = (avgEdge > 36 && foliageRatio < 0.30) ? 0.35 : 0.0;
-            var score = Math.max(0, Math.min(1, foliageRatio * 1.65 - busyPenalty));
+            var busyNonFoliagePenalty = (avgEdge > 38 && foliageRatio < 0.25) ? 0.45 : 0.0;
+            var score = Math.max(0, Math.min(1, foliageRatio * 1.7 - busyNonFoliagePenalty));
             resolve(score);
           } catch (e) {
-            resolve(0.5);
+            resolve(1.0);
           }
         };
 
@@ -1391,7 +1402,7 @@
           if (!done) {
             done = true;
             clearTimeout(timer);
-            resolve(0.5);
+            resolve(1.0);
           }
         };
         img.src = imgSrc;
