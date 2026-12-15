@@ -36,9 +36,10 @@
       color: var(--ink);
       font-size: 14.5px;
       line-height: 1.55;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     body.lang-ur {
@@ -131,7 +132,7 @@
       background: rgba(255, 255, 255, 0.24);
     }
 
-    /* Main Container fitted for laptop + mobile */
+    /* Main Container */
     main {
       max-width: 1180px;
       width: 100%;
@@ -140,7 +141,7 @@
       flex: 1;
     }
 
-    /* Compact Laptop Hero Banner */
+    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 65%, var(--forest-bright) 100%);
       color: #ffffff;
@@ -153,8 +154,6 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-eyebrow {
@@ -201,7 +200,7 @@
     /* Workspace Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       gap: 18px;
       align-items: start;
     }
@@ -212,6 +211,7 @@
       border-radius: 16px;
       padding: 20px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .card-header {
@@ -220,6 +220,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -241,6 +242,27 @@
       white-space: nowrap;
     }
 
+    /* Source Picker Row (Upload + Camera) */
+    .source-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-source {
+      background: var(--surface-tint);
+      color: var(--forest-dark);
+      border: 1px solid #bfd3c5;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-source:hover:not(:disabled) {
+      background: var(--mint-soft);
+      border-color: var(--forest-mid);
+    }
+
     /* Dropzone */
     .dropzone {
       display: flex;
@@ -249,7 +271,7 @@
       justify-content: center;
       border: 2px dashed #9fc3aa;
       border-radius: 13px;
-      padding: 24px 16px;
+      padding: 22px 16px;
       text-align: center;
       cursor: pointer;
       background: var(--surface-tint);
@@ -262,7 +284,7 @@
       background: var(--mint-soft);
     }
 
-    .dropzone input { display: none; }
+    .dropzone input[type="file"] { display: none; }
 
     .upload-icon {
       width: 42px;
@@ -285,6 +307,45 @@
     .dropzone-hint {
       color: var(--muted);
       font-size: 0.8rem;
+    }
+
+    /* Live Camera Modal / Box */
+    .camera-box {
+      display: none;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      overflow: hidden;
+      background: #0d1b12;
+    }
+
+    .camera-video {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      background: #0d1b12;
+    }
+
+    .camera-controls {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: var(--surface-tint);
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .btn-capture {
+      flex: 1;
+      background: var(--forest-mid);
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-capture:hover:not(:disabled) {
+      background: var(--forest-dark);
     }
 
     /* Preview Frame */
@@ -497,6 +558,8 @@
       align-items: baseline;
       justify-content: space-between;
       margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .meter-label { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
@@ -768,8 +831,9 @@
       border-radius: 10px;
       padding: 12px 14px;
       font-size: 0.9rem;
-      line-height: 1.65;
+      line-height: 1.7;
       color: var(--ink);
+      white-space: pre-line;
     }
 
     /* Footer */
@@ -781,7 +845,7 @@
       font-size: 0.8rem;
     }
 
-    /* Mobile Responsiveness */
+    /* Tablet & Mobile Responsiveness */
     @media (max-width: 900px) {
       .workspace {
         grid-template-columns: 1fr;
@@ -796,19 +860,20 @@
         padding: 10px 14px;
       }
       main {
-        padding: 14px 14px 28px;
+        padding: 14px 12px 28px;
       }
       .hero {
-        padding: 18px 16px;
+        padding: 16px;
         border-radius: 14px;
       }
       .hero h1 {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
       }
       .card {
         padding: 15px;
         border-radius: 14px;
       }
+      .source-row,
       .actions,
       .action-stack {
         grid-template-columns: 1fr;
@@ -820,31 +885,6 @@
       .grad-tab,
       .lang-btn {
         width: auto;
-      }
-    }
-
-    /* Print / Save as PDF Styling */
-    @media print {
-      header, footer, .dropzone, .actions, .step-badge, .grad-tabs, .action-stack, .btn-clear-sm {
-        display: none !important;
-      }
-      body {
-        background: #ffffff;
-      }
-      main {
-        padding: 0;
-        max-width: 100%;
-      }
-      .workspace {
-        display: block;
-      }
-      .card {
-        box-shadow: none;
-        border: 1px solid #cbd5e1;
-        margin-bottom: 14px;
-      }
-      .grad-box, .result, .explanation {
-        display: block !important;
       }
     }
 
@@ -877,7 +917,7 @@
       <div>
         <span class="hero-eyebrow" data-i18n="heroEyebrow">Botanical Vision Diagnostics</span>
         <h1 data-i18n="heroTitle">Show it a leaf. Spot early stress fast.</h1>
-        <p data-i18n="heroSub">Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
+        <p data-i18n="heroSub">Upload a photo or take a picture with your camera of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
       </div>
       <div class="specs">
         <span class="spec-tag" data-i18n="specVision">MobileNetV2 Vision</span>
@@ -886,15 +926,34 @@
     </div>
 
     <div class="workspace">
-      <!-- Left Card: Upload & Preview -->
+      <!-- Left Card: Upload, Camera & Preview -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title" data-i18n="uploadTitle">Leaf Sample</h2>
-          <span class="step-badge" data-i18n="step1">Step 1 • Upload</span>
+          <span class="step-badge" data-i18n="step1">Step 1 • Upload / Camera</span>
+        </div>
+
+        <div class="source-row">
+          <button type="button" class="btn-source" id="uploadTriggerBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span data-i18n="uploadBtn">Upload Photo</span>
+          </button>
+          <button type="button" class="btn-source" id="cameraTriggerBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span data-i18n="cameraBtn">Use Camera</span>
+          </button>
         </div>
 
         <label class="dropzone" id="dropzone" for="fileInput">
           <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+          <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" style="display:none;">
           <span class="upload-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -905,6 +964,14 @@
           <span class="dropzone-title" data-i18n="dropTitle">Drop a leaf image here or click to browse</span>
           <span class="dropzone-hint" data-i18n="dropHint">Supports JPG, PNG, or WEBP up to 4 MB</span>
         </label>
+
+        <div class="camera-box" id="cameraBox">
+          <video id="cameraVideo" class="camera-video" autoplay playsinline muted></video>
+          <div class="camera-controls">
+            <button type="button" class="btn-capture" id="capturePhotoBtn" data-i18n="captureBtn">Take Picture</button>
+            <button type="button" class="btn-secondary" id="closeCameraBtn" data-i18n="closeCameraBtn">Close</button>
+          </div>
+        </div>
 
         <div class="preview-wrap" id="previewWrap">
           <img id="preview" class="preview" alt="Preview of the selected leaf">
@@ -944,7 +1011,7 @@
             </svg>
           </div>
           <h3 data-i18n="emptyTitle">No leaf scanned yet</h3>
-          <p data-i18n="emptySub">Select a leaf photo on the left and click Analyze Leaf to see the normal/disease percentage and species match.</p>
+          <p data-i18n="emptySub">Upload or capture a leaf photo on the left and click Analyze Leaf to see the condition and confidence score.</p>
         </div>
 
         <div class="loading-box" id="loading">
@@ -978,7 +1045,7 @@
           </div>
 
           <div class="invalid-note" id="invalidNote" data-i18n="invalidNote">
-            No valid plant species / unclear leaf detected: Please upload a clear single-leaf photo from one of the 14 supported crop species. AI explanation is disabled for uncertain or non-plant images.
+            No valid plant species or clear leaf detected. Please upload or take a clear single-leaf photo from one of the 14 supported crop species.
           </div>
 
           <div class="low-note" id="lowNote" data-i18n="lowNote">
@@ -1060,11 +1127,15 @@
         navBadge: "38 Classes • 14 Crop Species",
         heroEyebrow: "Botanical Vision Diagnostics",
         heroTitle: "Show it a leaf. Spot early stress fast.",
-        heroSub: "Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.",
+        heroSub: "Upload a photo or take a picture with your camera of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.",
         specVision: "MobileNetV2 Vision",
         specXai: "DeepSeek XAI",
         uploadTitle: "Leaf Sample",
-        step1: "Step 1 • Upload",
+        step1: "Step 1 • Upload / Camera",
+        uploadBtn: "Upload Photo",
+        cameraBtn: "Use Camera",
+        captureBtn: "Take Picture",
+        closeCameraBtn: "Close",
         dropTitle: "Drop a leaf image here or click to browse",
         dropHint: "Supports JPG, PNG, or WEBP up to 4 MB",
         analyzeBtn: "Analyze Leaf",
@@ -1072,11 +1143,11 @@
         reportTitle: "Diagnostic Report",
         step2: "Step 2 • Results",
         emptyTitle: "No leaf scanned yet",
-        emptySub: "Select a leaf photo on the left and click Analyze Leaf to see the normal/disease percentage and species match.",
+        emptySub: "Upload or capture a leaf photo on the left and click Analyze Leaf to see the condition and confidence score.",
         loadingTitle: "Scanning leaf patterns...",
         loadingSub: "Running MobileNetV2 inference",
         confidenceLabel: "Model Confidence",
-        invalidNote: "No valid plant species / unclear leaf detected: Please upload a clear single-leaf photo from one of the 14 supported crop species. AI explanation is disabled for uncertain or non-plant images.",
+        invalidNote: "No valid plant species or clear leaf detected. Please upload or take a clear single-leaf photo from one of the 14 supported crop species.",
         lowNote: "Moderate confidence: a closer, well-lit photo of a single leaf will give a stronger result.",
         gradTitle: "Detected Leaf Region Focus Map (Grad-Style)",
         tabBoth: "Side by Side",
@@ -1100,26 +1171,40 @@
         giveClearLeaf: "Please Give a Clear Plant Species Image",
         normalSummary: (pct) => `${pct}% Normal (Healthy Leaf)`,
         diseaseSummary: (pct, cond) => `${pct}% Disease Detected (${cond})`,
-        invalidSummary: (pct) => `${pct}% Unreliable Match — No Plant Species Confirmed`,
-        errNoFile: "Choose an image file to continue.",
-        errBadType: "This file is not an image we can read. Please upload a JPG, PNG or WEBP photo.",
+        invalidSummary: (pct) => `${pct}% Unreliable Match (No Plant Species Confirmed)`,
+        errNoFile: "Choose or capture an image file to continue.",
+        errBadType: "This file is not an image we can read. Please upload a JPG, PNG, or WEBP photo.",
         errEmpty: "This file is empty. Choose another image.",
         errTooBig: "This image is larger than 4 MB. Choose a smaller photo.",
+        errCamera: "Camera could not be opened. Please allow camera permission or use Upload Photo.",
         errNetwork: "Could not reach the server. Check your connection and try again.",
         errAnalyze: "The image could not be analyzed. Please try again.",
         errExplain: "No explanation is available right now. Please try again.",
-        langToggle: "اردو"
+        langToggle: "اردو",
+        pdfTitle: "LeafGuard AI — Leaf Diagnostic Report",
+        pdfPlant: "Plant Species",
+        pdfCondition: "Condition / Status",
+        pdfConfidence: "Confidence",
+        pdfSummary: "Summary",
+        pdfImages: "Leaf & Focus Map",
+        pdfAlts: "Alternative Matches",
+        pdfExplain: "AI Explanation",
+        pdfNoExplain: "AI explanation was not generated for this scan."
       },
       ur: {
         brandName: "لیف گارڈ اے آئی",
         navBadge: "38 اقسام • 14 پودوں کی نسلیں",
         heroEyebrow: "پودوں کی تشخیص کا نظام",
         heroTitle: "پتے کی تصویر دیں، بیماری جلدی پہچانیں",
-        heroSub: "14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر اپ لوڈ کریں تاکہ معلوم ہو سکے کہ پتہ نارمل ہے یا کسی بیماری کا شکار ہے۔",
+        heroSub: "14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر اپ لوڈ کریں یا کیمرے سے لیں تاکہ معلوم ہو سکے کہ پتہ نارمل ہے یا کسی بیماری کا شکار ہے۔",
         specVision: "موبائل نیٹ وی 2 وژن",
         specXai: "ڈیپ سیک وضاحت",
         uploadTitle: "پتے کا نمونہ",
-        step1: "مرحلہ 1 • اپ لوڈ",
+        step1: "مرحلہ 1 • اپ لوڈ / کیمرہ",
+        uploadBtn: "تصویر اپ لوڈ کریں",
+        cameraBtn: "کیمرہ استعمال کریں",
+        captureBtn: "تصویر کھینچیں",
+        closeCameraBtn: "بند کریں",
         dropTitle: "پتے کی تصویر یہاں لائیں یا منتخب کرنے کے لیے کلک کریں",
         dropHint: "JPG، PNG یا WEBP تصویر (زیادہ سے زیادہ 4 MB)",
         analyzeBtn: "پتے کا معائنہ کریں",
@@ -1127,11 +1212,11 @@
         reportTitle: "تشخیصی رپورٹ",
         step2: "مرحلہ 2 • نتائج",
         emptyTitle: "ابھی تک کوئی پتہ اسکین نہیں ہوا",
-        emptySub: "بائیں جانب پتے کی تصویر منتخب کریں اور نارمل یا بیماری کی شرح دیکھنے کے لیے معائنہ کریں پر کلک کریں۔",
+        emptySub: "بائیں جانب پتے کی تصویر اپ لوڈ کریں یا کیمرے سے لیں اور معائنہ کریں پر کلک کریں۔",
         loadingTitle: "پتے کے نشانات کا جائزہ لیا جا رہا ہے...",
         loadingSub: "ماڈل کے ذریعے تجزیہ جاری ہے",
         confidenceLabel: "ماڈل کا اعتماد",
-        invalidNote: "پودے کی واضح قسم نہیں ملی: براہ کرم 14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر دیں۔ غیر واضح یا غیر پودے کی تصویر پر اے آئی وضاحت بند ہے۔",
+        invalidNote: "پودے کی واضح قسم نہیں ملی۔ براہ کرم 14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر دیں۔",
         lowNote: "اعتماد درمیانی ہے: بہتر روشنی میں ایک پتے کی قریب سے لی گئی تصویر زیادہ درست نتیجہ دے گی۔",
         gradTitle: "متاثرہ / نمایاں حصے کا نقشہ (گریڈ طرز)",
         tabBoth: "ساتھ ساتھ",
@@ -1155,15 +1240,25 @@
         giveClearLeaf: "براہ کرم پودے کی واضح تصویر دیں",
         normalSummary: (pct) => `${pct}% نارمل (صحت مند پتہ)`,
         diseaseSummary: (pct, cond) => `${pct}% بیماری کی نشاندہی (${cond})`,
-        invalidSummary: (pct) => `${pct}% غیر یقینی نتیجہ — پودے کی قسم تصدیق نہیں ہوئی`,
-        errNoFile: "جاری رکھنے کے لیے تصویر منتخب کریں۔",
+        invalidSummary: (pct) => `${pct}% غیر یقینی نتیجہ (پودے کی قسم تصدیق نہیں ہوئی)`,
+        errNoFile: "جاری رکھنے کے لیے تصویر منتخب کریں یا کیمرے سے لیں۔",
         errBadType: "یہ فائل درست تصویر نہیں ہے۔ براہ کرم JPG، PNG یا WEBP تصویر دیں۔",
         errEmpty: "یہ فائل خالی ہے۔ کوئی اور تصویر منتخب کریں۔",
         errTooBig: "تصویر 4 MB سے بڑی ہے۔ چھوٹی تصویر منتخب کریں۔",
+        errCamera: "کیمرہ شروع نہیں ہو سکا۔ براہ کرم کیمرے کی اجازت دیں یا تصویر اپ لوڈ کریں۔",
         errNetwork: "سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
         errAnalyze: "تصویر کا تجزیہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
         errExplain: "اس وقت وضاحت دستیاب نہیں ہے۔ دوبارہ کوشش کریں۔",
-        langToggle: "English"
+        langToggle: "English",
+        pdfTitle: "لیف گارڈ اے آئی — پتے کی تشخیصی رپورٹ",
+        pdfPlant: "پودے کی قسم",
+        pdfCondition: "حالت / بیماری",
+        pdfConfidence: "اعتماد کی شرح",
+        pdfSummary: "خلاصہ",
+        pdfImages: "پتے کی تصویر اور فوکس میپ",
+        pdfAlts: "دیگر ممکنہ مماثلتیں",
+        pdfExplain: "اے آئی وضاحت",
+        pdfNoExplain: "اس معائنے کے لیے اے آئی وضاحت تیار نہیں کی گئی۔"
       }
     };
 
@@ -1173,11 +1268,22 @@
     let currentFile = null;
     let previewUrl = null;
     let lastResult = null;
+    let lastExplanationLang = null;
     let isValidLeafResult = false;
     let gradViewMode = "both";
+    let cameraStream = null;
 
     function t(key) {
       return I18N[currentLang][key] ?? I18N.en[key];
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      $("cameraVideo").srcObject = null;
+      show($("cameraBox"), false);
     }
 
     function applyTranslations() {
@@ -1193,6 +1299,11 @@
           el.textContent = val;
         }
       });
+
+      // Clear stale explanation if language switched after generating one
+      if (lastExplanationLang && lastExplanationLang !== currentLang) {
+        resetExplanation();
+      }
 
       if (lastResult) {
         renderResult(lastResult);
@@ -1238,13 +1349,16 @@
 
     function resetExplanation() {
       $("explanation").textContent = "";
+      lastExplanationLang = null;
       show($("explanation"), false);
       setExplainError("");
     }
 
     function reset() {
+      stopCamera();
       currentFile = null;
       lastResult = null;
+      lastExplanationLang = null;
       isValidLeafResult = false;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
@@ -1253,6 +1367,7 @@
       show($("previewWrap"), false);
       show($("gradBox"), false);
       $("fileInput").value = "";
+      $("mobileCameraInput").value = "";
       $("analyzeBtn").disabled = true;
       $("clearBtn").disabled = true;
       $("explainBtn").disabled = false;
@@ -1280,6 +1395,51 @@
       show($("previewWrap"), true);
       $("analyzeBtn").disabled = false;
       $("clearBtn").disabled = false;
+    }
+
+    const isTouchOrMobile = () =>
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (window.matchMedia && window.matchMedia("(max-width: 768px)").matches && navigator.maxTouchPoints > 0);
+
+    async function openCamera() {
+      setUploadError("");
+      if (isTouchOrMobile()) {
+        $("mobileCameraInput").click();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        $("mobileCameraInput").click();
+        return;
+      }
+      try {
+        stopCamera();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false,
+        });
+        $("cameraVideo").srcObject = cameraStream;
+        show($("cameraBox"), true);
+      } catch {
+        setUploadError(t("errCamera"));
+      }
+    }
+
+    function captureCameraPhoto() {
+      const video = $("cameraVideo");
+      if (!video.videoWidth || !video.videoHeight) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setUploadError(t("errCamera"));
+          return;
+        }
+        const capturedFile = new File([blob], `camera-leaf-${Date.now()}.jpg`, { type: "image/jpeg" });
+        chooseFile(capturedFile);
+      }, "image/jpeg", 0.92);
     }
 
     function setGradView(mode) {
@@ -1464,7 +1624,7 @@
       others.forEach((item) => {
         const li = document.createElement("li");
         const name = document.createElement("span");
-        name.textContent = item.plant ? `${item.plant} — ${item.status}` : item.status;
+        name.textContent = item.plant ? `${item.plant} (${item.status})` : item.status;
         const score = document.createElement("span");
         score.textContent = Number(item.confidence).toFixed(1) + "%";
         li.append(name, score);
@@ -1476,17 +1636,64 @@
       show($("result"), true);
     }
 
-    function generatePdfReport() {
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    async function requestExplanation(lang) {
+      if (!lastResult || !isValidLeafResult) return "";
+      const res = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          label: lastResult.label,
+          confidence: lastResult.confidence,
+          language: lang,
+        }),
+      });
+      const data = await readJson(res);
+      if (!res.ok) throw new Error(data.error || t("errExplain"));
+      return data.explanation || "";
+    }
+
+    async function generatePdfReport() {
       if (!lastResult) return;
+
+      const isUr = currentLang === "ur";
       const pct = Number(lastResult.confidence).toFixed(1);
       const plant = lastResult.plant || t("unconfirmedSpecies");
       const condition = lastResult.status || lastResult.label || "";
       const summary = $("summaryText").textContent || "";
-      const explanationText = $("explanation").textContent || (currentLang === "ur"
-        ? "اے آئی وضاحت ابھی تیار نہیں کی گئی۔"
-        : "AI explanation not generated yet.");
+
+      let explanationText = $("explanation").textContent.trim();
+      if (isValidLeafResult && (!explanationText || lastExplanationLang !== currentLang)) {
+        const pdfBtn = $("pdfBtn");
+        pdfBtn.disabled = true;
+        try {
+          explanationText = await requestExplanation(currentLang);
+          if (explanationText) {
+            $("explanation").textContent = explanationText;
+            lastExplanationLang = currentLang;
+            show($("explanation"), true);
+          }
+        } catch {
+          explanationText = "";
+        } finally {
+          pdfBtn.disabled = false;
+        }
+      }
+
+      if (!explanationText) {
+        explanationText = t("pdfNoExplain");
+      }
+
       const alts = Array.from($("otherList").querySelectorAll("li"))
-        .map((li) => `<li>${li.children[0].textContent} — <strong>${li.children[1].textContent}</strong></li>`)
+        .slice(0, 3)
+        .map((li) => `<li><span>${escapeHtml(li.children[0].textContent)}</span><strong>${escapeHtml(li.children[1].textContent)}</strong></li>`)
         .join("");
 
       let gradDataUrl = "";
@@ -1496,69 +1703,263 @@
         gradDataUrl = "";
       }
 
-      const win = window.open("", "_blank", "width=820,height=900");
+      const win = window.open("", "_blank", "width=820,height=920");
       if (!win) {
         window.print();
         return;
       }
 
+      const fontFamily = isUr
+        ? `"Noto Nastaliq Urdu", "Plus Jakarta Sans", Arial, sans-serif`
+        : `"Plus Jakarta Sans", Arial, sans-serif`;
+
       win.document.write(`<!DOCTYPE html>
-<html lang="${currentLang === "ur" ? "ur" : "en"}" dir="${currentLang === "ur" ? "rtl" : "ltr"}">
+<html lang="${isUr ? "ur" : "en"}" dir="${isUr ? "rtl" : "ltr"}">
 <head>
   <meta charset="UTF-8">
-  <title>LeafGuard AI — Diagnostic PDF Report</title>
+  <title>${escapeHtml(t("pdfTitle"))}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: "Plus Jakarta Sans", Arial, sans-serif; margin: 32px; color: #122117; line-height: 1.6; }
-    .hdr { border-bottom: 3px solid #143820; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: baseline; }
-    .hdr h1 { margin: 0; font-size: 22px; color: #143820; }
-    .box { border: 1px solid #dce6df; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #f8fbf9; }
-    .imgs { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
-    .imgs img { max-width: 220px; max-height: 200px; border-radius: 8px; border: 1px solid #cbd5e1; object-fit: contain; }
-    .ftr { margin-top: 24px; font-size: 12px; color: #55685c; border-top: 1px solid #dce6df; padding-top: 10px; }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ${fontFamily};
+      margin: 0;
+      padding: 0;
+      color: #122117;
+      background: #ffffff;
+      font-size: ${isUr ? "13px" : "12.5px"};
+      line-height: ${isUr ? "1.8" : "1.45"};
+    }
+    .sheet {
+      max-width: 100%;
+      border: 1px solid #d5e0d8;
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #143820;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: ${isUr ? "18px" : "17px"};
+      color: #143820;
+      font-weight: 700;
+    }
+    .date-tag {
+      font-size: 11px;
+      color: #55685c;
+      white-space: nowrap;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .metric-card {
+      background: #f5f9f6;
+      border: 1px solid #dce6df;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .metric-label {
+      display: block;
+      font-size: 11px;
+      color: #55685c;
+      margin-bottom: 2px;
+    }
+    .metric-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #143820;
+    }
+    .summary-strip {
+      background: #dff3e6;
+      border: 1px solid #b9dfc7;
+      color: #143820;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .section {
+      border: 1px solid #dce6df;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #fafcfb;
+    }
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #143820;
+    }
+    .imgs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .img-box {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #dce6df;
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .img-box img {
+      display: block;
+      max-width: 100%;
+      height: 145px;
+      margin: 0 auto 4px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .img-cap {
+      font-size: 11px;
+      color: #55685c;
+      font-weight: 600;
+    }
+    .alt-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .alt-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid #e7efe9;
+      font-size: 12px;
+    }
+    .alt-list li:last-child {
+      border-bottom: 0;
+    }
+    .explain-text {
+      margin: 0;
+      white-space: pre-line;
+      color: #122117;
+    }
+    .footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #dce6df;
+      font-size: 10.5px;
+      color: #55685c;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <div class="hdr">
-    <h1>LeafGuard AI — Leaf Diagnostic Report</h1>
-    <span>${new Date().toLocaleString()}</span>
-  </div>
-  <div class="box">
-    <p><strong>Plant Species:</strong> ${plant}</p>
-    <p><strong>Condition / Status:</strong> ${condition}</p>
-    <p><strong>Confidence:</strong> ${pct}%</p>
-    <p><strong>Summary:</strong> ${summary}</p>
-  </div>
-  ${(previewUrl || gradDataUrl) ? `
-  <div class="box">
-    <strong>Leaf & Focus Map</strong>
-    <div class="imgs">
-      ${previewUrl ? `<img src="${previewUrl}" alt="Leaf preview">` : ""}
-      ${gradDataUrl && isValidLeafResult ? `<img src="${gradDataUrl}" alt="Focus map">` : ""}
+  <div class="sheet">
+    <div class="header">
+      <h1>${escapeHtml(t("pdfTitle"))}</h1>
+      <span class="date-tag">${escapeHtml(new Date().toLocaleString())}</span>
     </div>
-  </div>` : ""}
-  ${alts ? `<div class="box"><strong>Alternative Matches</strong><ul>${alts}</ul></div>` : ""}
-  <div class="box">
-    <strong>AI Explanation</strong>
-    <p>${explanationText}</p>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">${escapeHtml(t("pdfPlant"))}</span>
+        <span class="metric-val">${escapeHtml(plant)}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">${escapeHtml(t("pdfCondition"))}</span>
+        <span class="metric-val">${escapeHtml(condition)}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">${escapeHtml(t("pdfConfidence"))}</span>
+        <span class="metric-val">${escapeHtml(pct)}%</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">${escapeHtml(t("pdfSummary"))}</span>
+        <span class="metric-val">${escapeHtml(summary)}</span>
+      </div>
+    </div>
+
+    ${(previewUrl || gradDataUrl) ? `
+    <div class="section">
+      <h2 class="section-title">${escapeHtml(t("pdfImages"))}</h2>
+      <div class="imgs">
+        ${previewUrl ? `
+        <div class="img-box">
+          <img src="${previewUrl}" alt="${escapeHtml(t("origCaption"))}">
+          <div class="img-cap">${escapeHtml(t("origCaption"))}</div>
+        </div>` : ""}
+        ${gradDataUrl && isValidLeafResult ? `
+        <div class="img-box">
+          <img src="${gradDataUrl}" alt="${escapeHtml(t("heatCaption"))}">
+          <div class="img-cap">${escapeHtml(t("heatCaption"))}</div>
+        </div>` : ""}
+      </div>
+    </div>` : ""}
+
+    ${alts ? `
+    <div class="section">
+      <h2 class="section-title">${escapeHtml(t("pdfAlts"))}</h2>
+      <ul class="alt-list">${alts}</ul>
+    </div>` : ""}
+
+    <div class="section">
+      <h2 class="section-title">${escapeHtml(t("pdfExplain"))}</h2>
+      <p class="explain-text">${escapeHtml(explanationText)}</p>
+    </div>
+
+    <div class="footer">${escapeHtml(t("footerNote"))}</div>
   </div>
-  <div class="ftr">This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.</div>
-  <script>window.onload = () => { setTimeout(() => { window.print(); }, 250); };<\/script>
+  <script>
+    window.onload = () => {
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    };
+  <\/script>
 </body>
 </html>`);
       win.document.close();
     }
 
+    // Language toggle
     $("langBtn").addEventListener("click", () => {
       currentLang = currentLang === "en" ? "ur" : "en";
       applyTranslations();
     });
 
+    // Upload & Camera triggers
+    $("uploadTriggerBtn").addEventListener("click", () => {
+      stopCamera();
+      $("fileInput").click();
+    });
+    $("cameraTriggerBtn").addEventListener("click", openCamera);
+    $("capturePhotoBtn").addEventListener("click", captureCameraPhoto);
+    $("closeCameraBtn").addEventListener("click", stopCamera);
+
+    $("mobileCameraInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) chooseFile(file);
+    });
+
+    // Grad view tabs
     $("tabBoth").addEventListener("click", () => setGradView("both"));
     $("tabHeat").addEventListener("click", () => setGradView("heat"));
     $("tabOrig").addEventListener("click", () => setGradView("orig"));
 
+    // PDF button
     $("pdfBtn").addEventListener("click", generatePdfReport);
 
+    // File selection and drag and drop
     const dropzone = $("dropzone");
     ["dragenter", "dragover"].forEach((evt) =>
       dropzone.addEventListener(evt, (e) => {
@@ -1583,8 +1984,10 @@
     $("clearBtn").addEventListener("click", reset);
     $("resultClearBtn").addEventListener("click", reset);
 
+    // Analyze
     $("analyzeBtn").addEventListener("click", async () => {
       if (!currentFile) return;
+      stopCamera();
       setUploadError("");
       show($("emptyState"), false);
       show($("result"), false);
@@ -1609,27 +2012,20 @@
       }
     });
 
+    // Explain
     $("explainBtn").addEventListener("click", async () => {
       if (!lastResult || !isValidLeafResult) return;
       const btn = $("explainBtn");
       const labelSpan = btn.querySelector("[data-i18n='explainBtn']");
+      const requestedLang = currentLang;
       btn.disabled = true;
       if (labelSpan) labelSpan.textContent = t("explainingBtn");
       resetExplanation();
 
       try {
-        const res = await fetch("/api/explain", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            label: lastResult.label,
-            confidence: lastResult.confidence,
-            language: currentLang,
-          }),
-        });
-        const data = await readJson(res);
-        if (!res.ok) throw new Error(data.error || t("errExplain"));
-        $("explanation").textContent = data.explanation;
+        const explanation = await requestExplanation(requestedLang);
+        $("explanation").textContent = explanation;
+        lastExplanationLang = requestedLang;
         show($("explanation"), true);
       } catch (err) {
         setExplainError(networkMessage(err));
