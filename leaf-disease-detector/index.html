@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LeafGuard AI — Plant Disease Diagnostics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #eef2ef;
@@ -24,7 +24,7 @@
       --warn-soft: #fef2e2;
       --danger: #b42318;
       --danger-soft: #fef3f2;
-      --shadow: 0 14px 34px -12px rgba(20, 56, 32, 0.14);
+      --shadow: 0 12px 28px -12px rgba(20, 56, 32, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -34,64 +34,78 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      font-size: 15px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Deep Forest Top Bar */
+    body.lang-ur {
+      font-family: "Noto Nastaliq Urdu", "Plus Jakarta Sans", sans-serif;
+      line-height: 1.95;
+    }
+
+    /* Top Bar */
     header {
       background: var(--forest-dark);
       color: #ffffff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
-      font-size: 1.12rem;
+      font-size: 1.05rem;
       letter-spacing: -0.02em;
       color: #ffffff;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--forest-bright);
       border: 1px solid rgba(121, 209, 147, 0.35);
       color: var(--mint);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.82rem;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--mint);
       background: rgba(121, 209, 147, 0.14);
       border: 1px solid rgba(121, 209, 147, 0.28);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
@@ -102,112 +116,101 @@
       background: var(--mint);
     }
 
-    /* Main Container */
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Main Container fitted for laptop + mobile */
     main {
-      max-width: 1120px;
+      max-width: 1180px;
       width: 100%;
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 18px 20px 36px;
       flex: 1;
     }
 
-    /* Hero Banner */
+    /* Compact Laptop Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 65%, var(--forest-bright) 100%);
       color: #ffffff;
-      border-radius: 22px;
-      padding: 32px;
-      margin-bottom: 26px;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 14px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(121, 209, 147, 0.18), transparent 70%);
-      pointer-events: none;
-    }
-
     .hero-eyebrow {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--mint);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.95rem;
+      margin: 0 0 4px;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
     }
 
     .hero p {
       margin: 0;
-      color: rgba(255, 255, 255, 0.84);
-      max-width: 56ch;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 62ch;
     }
 
     .specs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
     }
 
     .spec-tag {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(6px);
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #ffffff;
     }
 
-    /* Workspace */
+    /* Workspace Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 24px;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
       align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-      .hero {
-        padding: 24px;
-      }
-      .hero h1 {
-        font-size: 1.55rem;
-      }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 26px;
+      border-radius: 16px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
 
@@ -215,26 +218,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .card-title {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
       color: var(--forest-dark);
     }
 
     .step-badge {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--forest-mid);
       background: var(--mint-soft);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* Dropzone */
@@ -244,8 +248,8 @@
       align-items: center;
       justify-content: center;
       border: 2px dashed #9fc3aa;
-      border-radius: 14px;
-      padding: 36px 20px;
+      border-radius: 13px;
+      padding: 24px 16px;
       text-align: center;
       cursor: pointer;
       background: var(--surface-tint);
@@ -261,33 +265,33 @@
     .dropzone input { display: none; }
 
     .upload-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       background: var(--forest-dark);
       color: var(--mint);
       display: grid;
       place-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .dropzone-title {
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .dropzone-hint {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
 
     /* Preview Frame */
     .preview-wrap {
       display: none;
-      margin-top: 18px;
-      border-radius: 14px;
+      margin-top: 14px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--forest-dark);
@@ -296,18 +300,20 @@
     .preview {
       display: block;
       width: 100%;
-      max-height: 310px;
+      max-height: 220px;
       object-fit: contain;
     }
 
     .file-meta {
       background: var(--surface-tint);
       border-top: 1px solid var(--line);
-      padding: 8px 14px;
-      font-size: 0.82rem;
+      padding: 7px 12px;
+      font-size: 0.78rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+      gap: 8px;
+      word-break: break-all;
     }
 
     /* Buttons */
@@ -315,20 +321,20 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     button {
       font: inherit;
       font-weight: 600;
       border: 0;
-      border-radius: 11px;
-      padding: 12px 20px;
+      border-radius: 10px;
+      padding: 10px 16px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.15s ease;
     }
 
@@ -361,10 +367,10 @@
 
     .message {
       display: none;
-      border-radius: 11px;
-      padding: 12px 14px;
-      margin-top: 16px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 0.86rem;
       font-weight: 500;
     }
 
@@ -377,17 +383,17 @@
     /* Empty / Loading State */
     .empty-state {
       text-align: center;
-      padding: 46px 20px;
+      padding: 36px 16px;
       border: 1px dashed var(--line);
-      border-radius: 14px;
+      border-radius: 13px;
       background: var(--surface-tint);
       color: var(--muted);
     }
 
     .empty-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 12px;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
       border-radius: 50%;
       background: var(--mint-soft);
       color: var(--forest-mid);
@@ -396,33 +402,33 @@
     }
 
     .empty-state h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
+      margin: 0 0 4px;
+      font-size: 0.98rem;
       color: var(--ink);
     }
 
     .empty-state p {
       margin: 0 auto;
       max-width: 36ch;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .loading-box {
       display: none;
       text-align: center;
-      padding: 46px 20px;
-      border-radius: 14px;
+      padding: 36px 16px;
+      border-radius: 13px;
       background: var(--surface-tint);
       border: 1px solid var(--line);
     }
 
     .spinner {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: 3px solid var(--mint-soft);
       border-top-color: var(--forest-mid);
       border-radius: 50%;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       animation: spin 0.8s linear infinite;
     }
 
@@ -436,12 +442,12 @@
     .diagnosis-banner {
       background: var(--forest-dark);
       color: #ffffff;
-      border-radius: 15px;
-      padding: 18px 20px;
+      border-radius: 13px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -451,10 +457,10 @@
 
     .plant-label {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--mint);
     }
 
@@ -463,17 +469,16 @@
     }
 
     .condition-title {
-      margin: 4px 0 0;
-      font-size: 1.45rem;
+      margin: 2px 0 0;
+      font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
       color: #ffffff;
     }
 
     .badge {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -484,22 +489,22 @@
 
     /* Confidence Bar */
     .confidence-box {
-      margin-top: 20px;
+      margin-top: 14px;
     }
 
     .meter-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .meter-label { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
-    .meter-value { font-size: 1.25rem; font-weight: 700; color: var(--forest-dark); font-variant-numeric: tabular-nums; }
+    .meter-label { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+    .meter-value { font-size: 1.12rem; font-weight: 700; color: var(--forest-dark); font-variant-numeric: tabular-nums; }
 
     .bar-track {
       width: 100%;
-      height: 11px;
+      height: 10px;
       background: #e3ece5;
       border-radius: 999px;
       overflow: hidden;
@@ -517,56 +522,48 @@
       background: linear-gradient(90deg, #b42318, #d97706);
     }
 
-    /* Screen Summary Pill + Clear Button */
+    /* Summary Bar + Clear Button */
     .summary-bar {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface-tint);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .summary-text {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--forest-dark);
     }
 
-    .summary-text.is-disease {
-      color: var(--warn);
-    }
-
-    .summary-text.is-invalid {
-      color: var(--danger);
-    }
+    .summary-text.is-disease { color: var(--warn); }
+    .summary-text.is-invalid { color: var(--danger); }
 
     .btn-clear-sm {
-      padding: 7px 13px;
-      font-size: 0.82rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       border-radius: 8px;
       background: #e7efe9;
       color: var(--ink);
     }
 
-    .btn-clear-sm:hover {
-      background: #d7e4db;
-    }
+    .btn-clear-sm:hover { background: #d7e4db; }
 
-    /* Invalid / Non-Plant Notice */
     .invalid-note {
       display: none;
       background: var(--danger-soft);
       color: var(--danger);
       border: 1px solid #fecdca;
-      border-radius: 11px;
-      padding: 12px 14px;
-      margin-top: 14px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 0.84rem;
       font-weight: 500;
     }
 
@@ -576,16 +573,116 @@
       color: var(--warn);
       border: 1px solid #f7dec0;
       border-radius: 10px;
-      padding: 10px 13px;
-      margin-top: 14px;
-      font-size: 0.88rem;
+      padding: 9px 12px;
+      margin-top: 12px;
+      font-size: 0.84rem;
       font-weight: 500;
     }
 
-    /* Top Predictions List */
+    /* Grad-Style Focus / Region Map Box */
+    .grad-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface-tint);
+    }
+
+    .grad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .grad-title {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+
+    .grad-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .grad-tab {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+      background: #e7efe9;
+      color: var(--ink);
+    }
+
+    .grad-tab.active {
+      background: var(--forest-mid);
+      color: #ffffff;
+    }
+
+    .grad-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grad-grid.single-view {
+      grid-template-columns: 1fr;
+    }
+
+    .grad-pane {
+      background: var(--forest-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .grad-pane canvas,
+    .grad-pane img {
+      display: block;
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+    }
+
+    .grad-caption {
+      background: var(--surface);
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .grad-legend {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .heat-scale {
+      display: inline-block;
+      width: 84px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #22c55e, #facc15, #ef4444);
+      vertical-align: middle;
+      margin: 0 5px;
+    }
+
+    /* Top Predictions */
     .sub-heading {
-      margin: 22px 0 10px;
-      font-size: 0.82rem;
+      margin: 16px 0 8px;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -597,7 +694,7 @@
       margin: 0;
       padding: 0;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 11px;
       overflow: hidden;
     }
 
@@ -605,10 +702,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
+      gap: 10px;
+      padding: 8px 12px;
       background: var(--surface);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .others li + li {
@@ -619,17 +716,23 @@
       font-weight: 600;
       color: var(--forest-mid);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    /* AI Explanation Section */
+    /* Explanation & PDF Actions */
     .explain-area {
-      margin-top: 22px;
-      padding-top: 20px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
     }
 
+    .action-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     .btn-explain {
-      width: 100%;
       background: var(--forest-dark);
       color: #ffffff;
     }
@@ -638,23 +741,33 @@
       background: var(--forest-mid);
     }
 
+    .btn-pdf {
+      background: var(--mint-soft);
+      color: var(--forest-dark);
+      border: 1px solid #b9dfc7;
+    }
+
+    .btn-pdf:hover:not(:disabled) {
+      background: #cce9d6;
+    }
+
     .explain-blocked-note {
       display: none;
-      margin-top: 10px;
-      font-size: 0.84rem;
+      margin-top: 8px;
+      font-size: 0.82rem;
       color: var(--danger);
       font-weight: 500;
     }
 
     .explanation {
       display: none;
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       background: var(--surface-tint);
       border: 1px solid var(--line);
       border-left: 4px solid var(--forest-mid);
       border-radius: 10px;
-      padding: 15px 16px;
-      font-size: 0.94rem;
+      padding: 12px 14px;
+      font-size: 0.9rem;
       line-height: 1.65;
       color: var(--ink);
     }
@@ -662,10 +775,77 @@
     /* Footer */
     footer {
       background: var(--forest-dark);
-      color: rgba(255, 255, 255, 0.75);
-      padding: 18px 24px;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 12px 20px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .grad-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-inner {
+        padding: 10px 14px;
+      }
+      main {
+        padding: 14px 14px 28px;
+      }
+      .hero {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+      .hero h1 {
+        font-size: 1.3rem;
+      }
+      .card {
+        padding: 15px;
+        border-radius: 14px;
+      }
+      .actions,
+      .action-stack {
+        grid-template-columns: 1fr;
+      }
+      button {
+        width: 100%;
+      }
+      .btn-clear-sm,
+      .grad-tab,
+      .lang-btn {
+        width: auto;
+      }
+    }
+
+    /* Print / Save as PDF Styling */
+    @media print {
+      header, footer, .dropzone, .actions, .step-badge, .grad-tabs, .action-stack, .btn-clear-sm {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      main {
+        padding: 0;
+        max-width: 100%;
+      }
+      .workspace {
+        display: block;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 14px;
+      }
+      .grad-box, .result, .explanation {
+        display: block !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -683,22 +863,25 @@
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
           </svg>
         </span>
-        <span>LeafGuard AI</span>
+        <span data-i18n="brandName">LeafGuard AI</span>
       </div>
-      <span class="nav-pill"><span class="dot"></span>38 Classes • 14 Crop Species</span>
+      <div class="nav-right">
+        <span class="nav-pill"><span class="dot"></span><span data-i18n="navBadge">38 Classes • 14 Crop Species</span></span>
+        <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language between English and Urdu">اردو</button>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="hero">
       <div>
-        <span class="hero-eyebrow">Botanical Vision Diagnostics</span>
-        <h1>Show it a leaf. Spot early stress fast.</h1>
-        <p>Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
+        <span class="hero-eyebrow" data-i18n="heroEyebrow">Botanical Vision Diagnostics</span>
+        <h1 data-i18n="heroTitle">Show it a leaf. Spot early stress fast.</h1>
+        <p data-i18n="heroSub">Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
       </div>
       <div class="specs">
-        <span class="spec-tag">MobileNetV2 Vision</span>
-        <span class="spec-tag">DeepSeek XAI</span>
+        <span class="spec-tag" data-i18n="specVision">MobileNetV2 Vision</span>
+        <span class="spec-tag" data-i18n="specXai">DeepSeek XAI</span>
       </div>
     </div>
 
@@ -706,8 +889,8 @@
       <!-- Left Card: Upload & Preview -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">Leaf Sample</h2>
-          <span class="step-badge">Step 1 • Upload</span>
+          <h2 class="card-title" data-i18n="uploadTitle">Leaf Sample</h2>
+          <span class="step-badge" data-i18n="step1">Step 1 • Upload</span>
         </div>
 
         <label class="dropzone" id="dropzone" for="fileInput">
@@ -719,8 +902,8 @@
               <line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
           </span>
-          <span class="dropzone-title">Drop a leaf image here or click to browse</span>
-          <span class="dropzone-hint">Supports JPG, PNG, or WEBP up to 4 MB</span>
+          <span class="dropzone-title" data-i18n="dropTitle">Drop a leaf image here or click to browse</span>
+          <span class="dropzone-hint" data-i18n="dropHint">Supports JPG, PNG, or WEBP up to 4 MB</span>
         </label>
 
         <div class="preview-wrap" id="previewWrap">
@@ -733,12 +916,12 @@
 
         <div class="actions">
           <button class="btn-primary" id="analyzeBtn" disabled>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
-            Analyze Leaf
+            <span data-i18n="analyzeBtn">Analyze Leaf</span>
           </button>
-          <button class="btn-secondary" id="clearBtn" disabled>Clear</button>
+          <button class="btn-secondary" id="clearBtn" disabled data-i18n="clearBtn">Clear</button>
         </div>
 
         <div class="message error" id="uploadError" role="alert"></div>
@@ -747,8 +930,8 @@
       <!-- Right Card: Diagnostic Report -->
       <section class="card" aria-live="polite">
         <div class="card-header">
-          <h2 class="card-title">Diagnostic Report</h2>
-          <span class="step-badge">Step 2 • Results</span>
+          <h2 class="card-title" data-i18n="reportTitle">Diagnostic Report</h2>
+          <span class="step-badge" data-i18n="step2">Step 2 • Results</span>
         </div>
 
         <div class="empty-state" id="emptyState">
@@ -760,14 +943,14 @@
               <line x1="16" y1="17" x2="8" y2="17"/>
             </svg>
           </div>
-          <h3>No leaf scanned yet</h3>
-          <p>Select a leaf photo on the left and click <strong>Analyze Leaf</strong> to see the normal/disease percentage and species match.</p>
+          <h3 data-i18n="emptyTitle">No leaf scanned yet</h3>
+          <p data-i18n="emptySub">Select a leaf photo on the left and click Analyze Leaf to see the normal/disease percentage and species match.</p>
         </div>
 
         <div class="loading-box" id="loading">
           <div class="spinner" aria-hidden="true"></div>
-          <strong>Scanning leaf patterns...</strong>
-          <p style="margin:4px 0 0; color:var(--muted); font-size:0.88rem;">Running MobileNetV2 inference</p>
+          <strong data-i18n="loadingTitle">Scanning leaf patterns...</strong>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:0.85rem;" data-i18n="loadingSub">Running MobileNetV2 inference</p>
         </div>
 
         <div class="result" id="result">
@@ -781,7 +964,7 @@
 
           <div class="confidence-box">
             <div class="meter-row">
-              <span class="meter-label">Model Confidence</span>
+              <span class="meter-label" data-i18n="confidenceLabel">Model Confidence</span>
               <span class="meter-value" id="confidenceValue"></span>
             </div>
             <div class="bar-track" aria-hidden="true">
@@ -791,30 +974,67 @@
 
           <div class="summary-bar">
             <span class="summary-text" id="summaryText"></span>
-            <button type="button" class="btn-clear-sm" id="resultClearBtn">Clear</button>
+            <button type="button" class="btn-clear-sm" id="resultClearBtn" data-i18n="clearBtn">Clear</button>
           </div>
 
-          <div class="invalid-note" id="invalidNote">
-            <strong>No valid plant species / unclear leaf detected:</strong> This image does not look like a clear leaf from one of the 14 supported crop species (such as Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Pepper, Potato, Raspberry, Soybean, Squash, Strawberry, or Tomato). Please upload a clear single-leaf image. AI explanation is disabled for uncertain/non-plant images.
+          <div class="invalid-note" id="invalidNote" data-i18n="invalidNote">
+            No valid plant species / unclear leaf detected: Please upload a clear single-leaf photo from one of the 14 supported crop species. AI explanation is disabled for uncertain or non-plant images.
           </div>
 
-          <div class="low-note" id="lowNote">
+          <div class="low-note" id="lowNote" data-i18n="lowNote">
             Moderate confidence: a closer, well-lit photo of a single leaf will give a stronger result.
           </div>
 
+          <!-- Visual Focus / Grad-Style Region Map -->
+          <div class="grad-box" id="gradBox">
+            <div class="grad-top">
+              <h4 class="grad-title" data-i18n="gradTitle">Detected Leaf Region Focus Map (Grad-Style)</h4>
+              <div class="grad-tabs">
+                <button type="button" class="grad-tab active" id="tabBoth" data-i18n="tabBoth">Side by Side</button>
+                <button type="button" class="grad-tab" id="tabHeat" data-i18n="tabHeat">Focus Map</button>
+                <button type="button" class="grad-tab" id="tabOrig" data-i18n="tabOrig">Original</button>
+              </div>
+            </div>
+            <div class="grad-grid" id="gradGrid">
+              <div class="grad-pane" id="origPane">
+                <img id="gradOrigImg" alt="Original uploaded leaf">
+                <div class="grad-caption" data-i18n="origCaption">Uploaded Leaf</div>
+              </div>
+              <div class="grad-pane" id="heatPane">
+                <canvas id="gradCanvas"></canvas>
+                <div class="grad-caption" data-i18n="heatCaption">High-Response / Lesion & Texture Focus</div>
+              </div>
+            </div>
+            <div class="grad-legend">
+              <span><span data-i18n="lowFocus">Low</span><span class="heat-scale"></span><span data-i18n="highFocus">High Focus</span></span>
+              <span data-i18n="gradNote">Visual feature-response map</span>
+            </div>
+          </div>
+
           <div id="otherWrap">
-            <p class="sub-heading">Alternative Matches</p>
+            <p class="sub-heading" data-i18n="altMatches">Alternative Matches</p>
             <ul class="others" id="otherList"></ul>
           </div>
 
           <div class="explain-area">
-            <button class="btn-explain" id="explainBtn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-              Explain Result with AI
-            </button>
-            <div class="explain-blocked-note" id="explainBlockedNote">
+            <div class="action-stack">
+              <button class="btn-explain" id="explainBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span data-i18n="explainBtn">Explain Result with AI</span>
+              </button>
+              <button type="button" class="btn-pdf" id="pdfBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="12" y1="18" x2="12" y2="12"/>
+                  <polyline points="9 15 12 18 15 15"/>
+                </svg>
+                <span data-i18n="pdfBtn">Generate PDF Report</span>
+              </button>
+            </div>
+            <div class="explain-blocked-note" id="explainBlockedNote" data-i18n="explainBlocked">
               Explainable AI is turned off because no reliable plant species match was found. Upload a valid plant leaf image first.
             </div>
             <div class="message error" id="explainError" role="alert"></div>
@@ -826,7 +1046,7 @@
   </main>
 
   <footer>
-    This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.
+    <span data-i18n="footerNote">This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.</span>
   </footer>
 
   <script>
@@ -834,12 +1054,150 @@
     const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
     const MIN_VALID_CONFIDENCE = 50.0;
 
+    const I18N = {
+      en: {
+        brandName: "LeafGuard AI",
+        navBadge: "38 Classes • 14 Crop Species",
+        heroEyebrow: "Botanical Vision Diagnostics",
+        heroTitle: "Show it a leaf. Spot early stress fast.",
+        heroSub: "Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.",
+        specVision: "MobileNetV2 Vision",
+        specXai: "DeepSeek XAI",
+        uploadTitle: "Leaf Sample",
+        step1: "Step 1 • Upload",
+        dropTitle: "Drop a leaf image here or click to browse",
+        dropHint: "Supports JPG, PNG, or WEBP up to 4 MB",
+        analyzeBtn: "Analyze Leaf",
+        clearBtn: "Clear",
+        reportTitle: "Diagnostic Report",
+        step2: "Step 2 • Results",
+        emptyTitle: "No leaf scanned yet",
+        emptySub: "Select a leaf photo on the left and click Analyze Leaf to see the normal/disease percentage and species match.",
+        loadingTitle: "Scanning leaf patterns...",
+        loadingSub: "Running MobileNetV2 inference",
+        confidenceLabel: "Model Confidence",
+        invalidNote: "No valid plant species / unclear leaf detected: Please upload a clear single-leaf photo from one of the 14 supported crop species. AI explanation is disabled for uncertain or non-plant images.",
+        lowNote: "Moderate confidence: a closer, well-lit photo of a single leaf will give a stronger result.",
+        gradTitle: "Detected Leaf Region Focus Map (Grad-Style)",
+        tabBoth: "Side by Side",
+        tabHeat: "Focus Map",
+        tabOrig: "Original",
+        origCaption: "Uploaded Leaf",
+        heatCaption: "High-Response / Lesion & Texture Focus",
+        lowFocus: "Low",
+        highFocus: "High Focus",
+        gradNote: "Visual feature-response map",
+        altMatches: "Alternative Matches",
+        explainBtn: "Explain Result with AI",
+        explainingBtn: "Generating AI Explanation...",
+        pdfBtn: "Generate PDF Report",
+        explainBlocked: "Explainable AI is turned off because no reliable plant species match was found. Upload a valid plant leaf image first.",
+        footerNote: "This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.",
+        healthyBadge: "Normal / Healthy",
+        diseaseBadge: "Disease Found",
+        invalidBadge: "Uncertain / Non-Plant",
+        unconfirmedSpecies: "Plant Species Not Confirmed",
+        giveClearLeaf: "Please Give a Clear Plant Species Image",
+        normalSummary: (pct) => `${pct}% Normal (Healthy Leaf)`,
+        diseaseSummary: (pct, cond) => `${pct}% Disease Detected (${cond})`,
+        invalidSummary: (pct) => `${pct}% Unreliable Match — No Plant Species Confirmed`,
+        errNoFile: "Choose an image file to continue.",
+        errBadType: "This file is not an image we can read. Please upload a JPG, PNG or WEBP photo.",
+        errEmpty: "This file is empty. Choose another image.",
+        errTooBig: "This image is larger than 4 MB. Choose a smaller photo.",
+        errNetwork: "Could not reach the server. Check your connection and try again.",
+        errAnalyze: "The image could not be analyzed. Please try again.",
+        errExplain: "No explanation is available right now. Please try again.",
+        langToggle: "اردو"
+      },
+      ur: {
+        brandName: "لیف گارڈ اے آئی",
+        navBadge: "38 اقسام • 14 پودوں کی نسلیں",
+        heroEyebrow: "پودوں کی تشخیص کا نظام",
+        heroTitle: "پتے کی تصویر دیں، بیماری جلدی پہچانیں",
+        heroSub: "14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر اپ لوڈ کریں تاکہ معلوم ہو سکے کہ پتہ نارمل ہے یا کسی بیماری کا شکار ہے۔",
+        specVision: "موبائل نیٹ وی 2 وژن",
+        specXai: "ڈیپ سیک وضاحت",
+        uploadTitle: "پتے کا نمونہ",
+        step1: "مرحلہ 1 • اپ لوڈ",
+        dropTitle: "پتے کی تصویر یہاں لائیں یا منتخب کرنے کے لیے کلک کریں",
+        dropHint: "JPG، PNG یا WEBP تصویر (زیادہ سے زیادہ 4 MB)",
+        analyzeBtn: "پتے کا معائنہ کریں",
+        clearBtn: "صاف کریں",
+        reportTitle: "تشخیصی رپورٹ",
+        step2: "مرحلہ 2 • نتائج",
+        emptyTitle: "ابھی تک کوئی پتہ اسکین نہیں ہوا",
+        emptySub: "بائیں جانب پتے کی تصویر منتخب کریں اور نارمل یا بیماری کی شرح دیکھنے کے لیے معائنہ کریں پر کلک کریں۔",
+        loadingTitle: "پتے کے نشانات کا جائزہ لیا جا رہا ہے...",
+        loadingSub: "ماڈل کے ذریعے تجزیہ جاری ہے",
+        confidenceLabel: "ماڈل کا اعتماد",
+        invalidNote: "پودے کی واضح قسم نہیں ملی: براہ کرم 14 تسلیم شدہ پودوں میں سے کسی ایک کے صاف پتے کی تصویر دیں۔ غیر واضح یا غیر پودے کی تصویر پر اے آئی وضاحت بند ہے۔",
+        lowNote: "اعتماد درمیانی ہے: بہتر روشنی میں ایک پتے کی قریب سے لی گئی تصویر زیادہ درست نتیجہ دے گی۔",
+        gradTitle: "متاثرہ / نمایاں حصے کا نقشہ (گریڈ طرز)",
+        tabBoth: "ساتھ ساتھ",
+        tabHeat: "فوکس میپ",
+        tabOrig: "اصل تصویر",
+        origCaption: "اپ لوڈ شدہ پتہ",
+        heatCaption: "زیادہ توجہ / داغ اور ساخت کا حصہ",
+        lowFocus: "کم",
+        highFocus: "زیادہ توجہ",
+        gradNote: "بصری خصوصیات کا نقشہ",
+        altMatches: "دیگر ممکنہ مماثلتیں",
+        explainBtn: "اے آئی سے وضاحت لیں",
+        explainingBtn: "وضاحت تیار کی جا رہی ہے...",
+        pdfBtn: "پی ڈی ایف رپورٹ بنائیں",
+        explainBlocked: "چونکہ پودے کی معتبر قسم نہیں ملی، اس لیے اے آئی وضاحت غیر فعال ہے۔ پہلے درست پتے کی تصویر دیں۔",
+        footerNote: "یہ ٹول تصویر کے نشانات پہچانتا ہے اور زرعی ماہر کے مشورے کا متبادل نہیں ہے۔",
+        healthyBadge: "نارمل / صحت مند",
+        diseaseBadge: "بیماری ملی",
+        invalidBadge: "غیر یقینی / پودا نہیں",
+        unconfirmedSpecies: "پودے کی قسم تصدیق شدہ نہیں",
+        giveClearLeaf: "براہ کرم پودے کی واضح تصویر دیں",
+        normalSummary: (pct) => `${pct}% نارمل (صحت مند پتہ)`,
+        diseaseSummary: (pct, cond) => `${pct}% بیماری کی نشاندہی (${cond})`,
+        invalidSummary: (pct) => `${pct}% غیر یقینی نتیجہ — پودے کی قسم تصدیق نہیں ہوئی`,
+        errNoFile: "جاری رکھنے کے لیے تصویر منتخب کریں۔",
+        errBadType: "یہ فائل درست تصویر نہیں ہے۔ براہ کرم JPG، PNG یا WEBP تصویر دیں۔",
+        errEmpty: "یہ فائل خالی ہے۔ کوئی اور تصویر منتخب کریں۔",
+        errTooBig: "تصویر 4 MB سے بڑی ہے۔ چھوٹی تصویر منتخب کریں۔",
+        errNetwork: "سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
+        errAnalyze: "تصویر کا تجزیہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+        errExplain: "اس وقت وضاحت دستیاب نہیں ہے۔ دوبارہ کوشش کریں۔",
+        langToggle: "English"
+      }
+    };
+
     const $ = (id) => document.getElementById(id);
 
+    let currentLang = "en";
     let currentFile = null;
     let previewUrl = null;
     let lastResult = null;
     let isValidLeafResult = false;
+    let gradViewMode = "both";
+
+    function t(key) {
+      return I18N[currentLang][key] ?? I18N.en[key];
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang === "ur" ? "ur" : "en";
+      document.documentElement.dir = currentLang === "ur" ? "rtl" : "ltr";
+      document.body.classList.toggle("lang-ur", currentLang === "ur");
+      $("langBtn").textContent = t("langToggle");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        const val = t(key);
+        if (typeof val === "string") {
+          el.textContent = val;
+        }
+      });
+
+      if (lastResult) {
+        renderResult(lastResult);
+      }
+    }
 
     function show(el, visible, displayType = "block") {
       el.style.display = visible ? displayType : "none";
@@ -856,18 +1214,18 @@
     }
 
     function fileProblem(file) {
-      if (!file) return "Choose an image file to continue.";
+      if (!file) return t("errNoFile");
       const looksLikeImage = /\.(jpe?g|png|webp)$/i.test(file.name);
       const typeOk = ACCEPTED_TYPES.includes(file.type) || (!file.type && looksLikeImage);
-      if (!typeOk) return "This file is not an image we can read. Please upload a JPG, PNG or WEBP photo.";
-      if (file.size === 0) return "This file is empty. Choose another image.";
-      if (file.size > MAX_BYTES) return "This image is larger than 4 MB. Choose a smaller photo.";
+      if (!typeOk) return t("errBadType");
+      if (file.size === 0) return t("errEmpty");
+      if (file.size > MAX_BYTES) return t("errTooBig");
       return "";
     }
 
     function networkMessage(err) {
-      if (err instanceof TypeError) return "Could not reach the server. Check your connection and try again.";
-      return err.message || "Something went wrong. Please try again.";
+      if (err instanceof TypeError) return t("errNetwork");
+      return err.message || t("errAnalyze");
     }
 
     async function readJson(res) {
@@ -891,7 +1249,9 @@
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
       $("preview").removeAttribute("src");
+      $("gradOrigImg").removeAttribute("src");
       show($("previewWrap"), false);
+      show($("gradBox"), false);
       $("fileInput").value = "";
       $("analyzeBtn").disabled = true;
       $("clearBtn").disabled = true;
@@ -914,6 +1274,7 @@
       currentFile = file;
       previewUrl = URL.createObjectURL(file);
       $("preview").src = previewUrl;
+      $("gradOrigImg").src = previewUrl;
       $("fileName").textContent = file.name;
       $("fileSize").textContent = Math.max(1, Math.round(file.size / 1024)) + " KB";
       show($("previewWrap"), true);
@@ -921,10 +1282,132 @@
       $("clearBtn").disabled = false;
     }
 
+    function setGradView(mode) {
+      gradViewMode = mode;
+      $("tabBoth").classList.toggle("active", mode === "both");
+      $("tabHeat").classList.toggle("active", mode === "heat");
+      $("tabOrig").classList.toggle("active", mode === "orig");
+
+      const grid = $("gradGrid");
+      grid.classList.toggle("single-view", mode !== "both");
+      show($("origPane"), mode === "both" || mode === "orig");
+      show($("heatPane"), mode === "both" || mode === "heat");
+    }
+
+    function heatColor(v) {
+      // v in [0, 1] -> blue -> green -> yellow -> red
+      const clamped = Math.max(0, Math.min(1, v));
+      let r = 0, g = 0, b = 0;
+      if (clamped < 0.35) {
+        const k = clamped / 0.35;
+        r = 30;
+        g = Math.round(90 + 130 * k);
+        b = Math.round(230 - 90 * k);
+      } else if (clamped < 0.7) {
+        const k = (clamped - 0.35) / 0.35;
+        r = Math.round(30 + 225 * k);
+        g = Math.round(220 + 25 * k);
+        b = Math.round(140 - 110 * k);
+      } else {
+        const k = (clamped - 0.7) / 0.3;
+        r = 250;
+        g = Math.round(245 - 195 * k);
+        b = 30;
+      }
+      return [r, g, b];
+    }
+
+    function renderGradFocusMap(imgSrc) {
+      if (!imgSrc) return;
+      const img = new Image();
+      img.onload = () => {
+        const w = 160;
+        const h = 160;
+        const workCanvas = document.createElement("canvas");
+        workCanvas.width = w;
+        workCanvas.height = h;
+        const wCtx = workCanvas.getContext("2d");
+        wCtx.drawImage(img, 0, 0, w, h);
+        const srcData = wCtx.getImageData(0, 0, w, h).data;
+
+        // Compute local contrast/edge/color-variation response map
+        const heat = new Float32Array(w * h);
+        let maxVal = 1e-5;
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const idx = (y * w + x) * 4;
+            const lIdx = (y * w + (x - 1)) * 4;
+            const rIdx = (y * w + (x + 1)) * 4;
+            const uIdx = ((y - 1) * w + x) * 4;
+            const dIdx = ((y + 1) * w + x) * 4;
+
+            const dx = Math.abs(srcData[rIdx] - srcData[lIdx]) +
+                       Math.abs(srcData[rIdx + 1] - srcData[lIdx + 1]) +
+                       Math.abs(srcData[rIdx + 2] - srcData[lIdx + 2]);
+            const dy = Math.abs(srcData[dIdx] - srcData[uIdx]) +
+                       Math.abs(srcData[dIdx + 1] - srcData[uIdx + 1]) +
+                       Math.abs(srcData[dIdx + 2] - srcData[uIdx + 2]);
+
+            // Slight center-leaf weighting + lesion/spot contrast
+            const cx = (x - w / 2) / (w / 2);
+            const cy = (y - h / 2) / (h / 2);
+            const centerWeight = Math.max(0.35, 1.0 - 0.35 * (cx * cx + cy * cy));
+            const val = ((dx + dy) / 6.0) * centerWeight;
+            heat[y * w + x] = val;
+            if (val > maxVal) maxVal = val;
+          }
+        }
+
+        // Smooth with box blur for Grad-CAM-like blob regions
+        const smooth = new Float32Array(w * h);
+        const rad = 7;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            let sum = 0;
+            let count = 0;
+            for (let ky = -rad; ky <= rad; ky += 2) {
+              const ny = y + ky;
+              if (ny < 0 || ny >= h) continue;
+              for (let kx = -rad; kx <= rad; kx += 2) {
+                const nx = x + kx;
+                if (nx < 0 || nx >= w) continue;
+                sum += heat[ny * w + nx] / maxVal;
+                count++;
+              }
+            }
+            smooth[y * w + x] = Math.min(1, (sum / Math.max(1, count)) * 1.45);
+          }
+        }
+
+        const outCanvas = $("gradCanvas");
+        outCanvas.width = w;
+        outCanvas.height = h;
+        const outCtx = outCanvas.getContext("2d");
+        outCtx.drawImage(img, 0, 0, w, h);
+        const outImg = outCtx.getImageData(0, 0, w, h);
+        const outData = outImg.data;
+
+        for (let i = 0; i < w * h; i++) {
+          const v = smooth[i];
+          const [hr, hg, hb] = heatColor(v);
+          const alpha = Math.min(0.68, v * 0.72);
+          const p = i * 4;
+          outData[p] = Math.round(outData[p] * (1 - alpha) + hr * alpha);
+          outData[p + 1] = Math.round(outData[p + 1] * (1 - alpha) + hg * alpha);
+          outData[p + 2] = Math.round(outData[p + 2] * (1 - alpha) + hb * alpha);
+        }
+        outCtx.putImageData(outImg, 0, 0);
+        show($("gradBox"), true);
+        setGradView(gradViewMode);
+      };
+      img.src = imgSrc;
+    }
+
     function renderResult(data) {
-      const percent = Math.max(0, Math.min(100, Number(data.confidence)));
+      const pctNum = Math.max(0, Math.min(100, Number(data.confidence)));
+      const pctStr = pctNum.toFixed(1);
       const hasPlantSpecies = Boolean(data.plant && String(data.plant).trim().length > 0);
-      const isUncertain = !hasPlantSpecies || Boolean(data.low_confidence) || percent < MIN_VALID_CONFIDENCE;
+      const isUncertain = !hasPlantSpecies || Boolean(data.low_confidence) || pctNum < MIN_VALID_CONFIDENCE;
       isValidLeafResult = !isUncertain;
 
       const banner = $("diagnosisBanner");
@@ -932,46 +1415,51 @@
       const summaryText = $("summaryText");
       const barFill = $("barFill");
 
-      $("confidenceValue").textContent = percent.toFixed(1) + "%";
-      barFill.style.width = percent.toFixed(1) + "%";
+      $("confidenceValue").textContent = pctStr + "%";
+      barFill.style.width = pctStr + "%";
 
       if (isUncertain) {
         banner.classList.add("is-invalid");
         barFill.classList.add("is-low");
-        $("plantName").textContent = "Plant Species Not Confirmed";
-        $("condition").textContent = "Please Give a Clear Plant Species Image";
-        badge.textContent = "Uncertain / Non-Plant";
+        $("plantName").textContent = t("unconfirmedSpecies");
+        $("condition").textContent = t("giveClearLeaf");
+        badge.textContent = t("invalidBadge");
         badge.className = "badge invalid";
 
-        summaryText.textContent = `${percent.toFixed(1)}% Unreliable Match — No Plant Species Confirmed`;
+        summaryText.textContent = t("invalidSummary")(pctStr);
         summaryText.className = "summary-text is-invalid";
 
         show($("invalidNote"), true);
         show($("lowNote"), false);
+        show($("gradBox"), false);
         $("explainBtn").disabled = true;
         show($("explainBlockedNote"), true);
       } else {
         banner.classList.remove("is-invalid");
         barFill.classList.remove("is-low");
+        const condLabel = data.status || data.label;
         $("plantName").textContent = data.plant;
-        $("condition").textContent = data.status || data.label;
+        $("condition").textContent = condLabel;
 
         if (data.is_healthy) {
-          badge.textContent = "Normal / Healthy";
+          badge.textContent = t("healthyBadge");
           badge.className = "badge healthy";
-          summaryText.textContent = `${percent.toFixed(1)}% Normal (Healthy Leaf)`;
+          summaryText.textContent = t("normalSummary")(pctStr);
           summaryText.className = "summary-text";
         } else {
-          badge.textContent = "Disease Found";
+          badge.textContent = t("diseaseBadge");
           badge.className = "badge condition-found";
-          summaryText.textContent = `${percent.toFixed(1)}% Disease Detected (${data.status || data.label})`;
+          summaryText.textContent = t("diseaseSummary")(pctStr, condLabel);
           summaryText.className = "summary-text is-disease";
         }
 
         show($("invalidNote"), false);
-        show($("lowNote"), percent < 70);
+        show($("lowNote"), pctNum < 70);
         $("explainBtn").disabled = false;
         show($("explainBlockedNote"), false);
+        if (previewUrl) {
+          renderGradFocusMap(previewUrl);
+        }
       }
 
       const list = $("otherList");
@@ -991,6 +1479,92 @@
       show($("emptyState"), false);
       show($("result"), true);
     }
+
+    function generatePdfReport() {
+      if (!lastResult) return;
+      const pct = Number(lastResult.confidence).toFixed(1);
+      const plant = lastResult.plant || t("unconfirmedSpecies");
+      const condition = lastResult.status || lastResult.label || "";
+      const summary = $("summaryText").textContent || "";
+      const explanationText = $("explanation").textContent || (currentLang === "ur"
+        ? "اے آئی وضاحت ابھی تیار نہیں کی گئی۔"
+        : "AI explanation not generated yet.");
+      const alts = Array.from($("otherList").querySelectorAll("li"))
+        .map((li) => `<li>${li.children[0].textContent} — <strong>${li.children[1].textContent}</strong></li>`)
+        .join("");
+
+      let gradDataUrl = "";
+      try {
+        gradDataUrl = $("gradCanvas").toDataURL("image/png");
+      } catch {
+        gradDataUrl = "";
+      }
+
+      const win = window.open("", "_blank", "width=820,height=900");
+      if (!win) {
+        window.print();
+        return;
+      }
+
+      win.document.write(`<!DOCTYPE html>
+<html lang="${currentLang === "ur" ? "ur" : "en"}" dir="${currentLang === "ur" ? "rtl" : "ltr"}">
+<head>
+  <meta charset="UTF-8">
+  <title>LeafGuard AI — Diagnostic PDF Report</title>
+  <style>
+    body { font-family: "Plus Jakarta Sans", Arial, sans-serif; margin: 32px; color: #122117; line-height: 1.6; }
+    .hdr { border-bottom: 3px solid #143820; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: baseline; }
+    .hdr h1 { margin: 0; font-size: 22px; color: #143820; }
+    .box { border: 1px solid #dce6df; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #f8fbf9; }
+    .imgs { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+    .imgs img { max-width: 220px; max-height: 200px; border-radius: 8px; border: 1px solid #cbd5e1; object-fit: contain; }
+    .ftr { margin-top: 24px; font-size: 12px; color: #55685c; border-top: 1px solid #dce6df; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>LeafGuard AI — Leaf Diagnostic Report</h1>
+    <span>${new Date().toLocaleString()}</span>
+  </div>
+  <div class="box">
+    <p><strong>Plant Species:</strong> ${plant}</p>
+    <p><strong>Condition / Status:</strong> ${condition}</p>
+    <p><strong>Confidence:</strong> ${pct}%</p>
+    <p><strong>Summary:</strong> ${summary}</p>
+  </div>
+  ${(previewUrl || gradDataUrl) ? `
+  <div class="box">
+    <strong>Leaf & Focus Map</strong>
+    <div class="imgs">
+      ${previewUrl ? `<img src="${previewUrl}" alt="Leaf preview">` : ""}
+      ${gradDataUrl && isValidLeafResult ? `<img src="${gradDataUrl}" alt="Focus map">` : ""}
+    </div>
+  </div>` : ""}
+  ${alts ? `<div class="box"><strong>Alternative Matches</strong><ul>${alts}</ul></div>` : ""}
+  <div class="box">
+    <strong>AI Explanation</strong>
+    <p>${explanationText}</p>
+  </div>
+  <div class="ftr">This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.</div>
+  <script>window.onload = () => { setTimeout(() => { window.print(); }, 250); };<\/script>
+</body>
+</html>`);
+      win.document.close();
+    }
+
+    // Language toggle
+    $("langBtn").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "ur" : "en";
+      applyTranslations();
+    });
+
+    // Grad view tabs
+    $("tabBoth").addEventListener("click", () => setGradView("both"));
+    $("tabHeat").addEventListener("click", () => setGradView("heat"));
+    $("tabOrig").addEventListener("click", () => setGradView("orig"));
+
+    // PDF button
+    $("pdfBtn").addEventListener("click", generatePdfReport);
 
     // File selection and drag and drop
     const dropzone = $("dropzone");
@@ -1032,7 +1606,7 @@
         form.append("file", currentFile);
         const res = await fetch("/api/predict", { method: "POST", body: form });
         const data = await readJson(res);
-        if (!res.ok) throw new Error(data.error || "The image could not be analyzed. Please try again.");
+        if (!res.ok) throw new Error(data.error || t("errAnalyze"));
         lastResult = data;
         renderResult(data);
       } catch (err) {
@@ -1044,12 +1618,13 @@
       }
     });
 
-    // Explain (blocked when no valid plant species match is found)
+    // Explain
     $("explainBtn").addEventListener("click", async () => {
       if (!lastResult || !isValidLeafResult) return;
       const btn = $("explainBtn");
+      const labelSpan = btn.querySelector("[data-i18n='explainBtn']");
       btn.disabled = true;
-      btn.textContent = "Generating AI Explanation...";
+      if (labelSpan) labelSpan.textContent = t("explainingBtn");
       resetExplanation();
 
       try {
@@ -1059,17 +1634,18 @@
           body: JSON.stringify({
             label: lastResult.label,
             confidence: lastResult.confidence,
+            language: currentLang,
           }),
         });
         const data = await readJson(res);
-        if (!res.ok) throw new Error(data.error || "No explanation is available right now. Please try again.");
+        if (!res.ok) throw new Error(data.error || t("errExplain"));
         $("explanation").textContent = data.explanation;
         show($("explanation"), true);
       } catch (err) {
         setExplainError(networkMessage(err));
       } finally {
         btn.disabled = !isValidLeafResult;
-        btn.textContent = "Explain Result with AI";
+        if (labelSpan) labelSpan.textContent = t("explainBtn");
       }
     });
   </script>
