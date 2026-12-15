@@ -1061,6 +1061,7 @@
     var TARGET_MAX_DIM = 1280;
     var TARGET_MAX_BYTES = 1.5 * 1024 * 1024;
     var MIN_VALID_CONFIDENCE = 50.0;
+    var MIN_LEAF_SCORE = 0.24;
 
     var I18N = {
       en: {
@@ -1208,6 +1209,7 @@
     var lastExplanationLang = null;
     var isValidLeafResult = false;
     var gradViewMode = "both";
+    var currentLeafLikenessScore = 1.0;
 
     function t(key) {
       var dict = I18N[currentLang] || I18N.en;
@@ -1322,6 +1324,85 @@
       });
     }
 
+    // Heuristic foliage/leaf check to catch non-plant photos (like people/shelves/rooms)
+    function computeLeafLikenessFromUrl(imgSrc) {
+      return new Promise(function(resolve) {
+        if (!imgSrc) {
+          resolve(0.0);
+          return;
+        }
+        var img = new Image();
+        var done = false;
+        var timer = setTimeout(function() {
+          if (!done) {
+            done = true;
+            resolve(0.5);
+          }
+        }, 2000);
+
+        img.onload = function() {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try {
+            var w = 96;
+            var h = 96;
+            var c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            var ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            var data = ctx.getImageData(0, 0, w, h).data;
+
+            var total = w * h;
+            var greenOrOlive = 0;
+            var highEdgeRowsOrCols = 0;
+            var edgeSum = 0;
+
+            for (var y = 0; y < h; y++) {
+              for (var x = 0; x < w; x++) {
+                var idx = (y * w + x) * 4;
+                var r = data[idx];
+                var g = data[idx + 1];
+                var b = data[idx + 2];
+
+                // Foliage spans green leaves, yellow-green chlorosis, and olive/russet spots
+                var isGreenDominant = (g > r + 6) && (g > b + 6) && (g > 35);
+                var isOliveOrChlorotic = (g >= r - 10) && (r >= 45) && (g >= 45) && (b < Math.min(r, g) * 0.78);
+                if (isGreenDominant || isOliveOrChlorotic) {
+                  greenOrOlive++;
+                }
+
+                if (x < w - 1) {
+                  var nIdx = idx + 4;
+                  edgeSum += Math.abs(r - data[nIdx]) + Math.abs(g - data[nIdx + 1]) + Math.abs(b - data[nIdx + 2]);
+                }
+              }
+            }
+
+            var foliageRatio = greenOrOlive / total;
+            var avgEdge = edgeSum / (total * 3);
+
+            // Busy indoor shelves/crowds have very high pixel-to-pixel contrast with low foliage ratio
+            var busyPenalty = (avgEdge > 36 && foliageRatio < 0.30) ? 0.35 : 0.0;
+            var score = Math.max(0, Math.min(1, foliageRatio * 1.65 - busyPenalty));
+            resolve(score);
+          } catch (e) {
+            resolve(0.5);
+          }
+        };
+
+        img.onerror = function() {
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            resolve(0.5);
+          }
+        };
+        img.src = imgSrc;
+      });
+    }
+
     async function resizeImageIfNeeded(file) {
       if (file.size <= TARGET_MAX_BYTES) return file;
       try {
@@ -1391,6 +1472,7 @@
 
     function reset() {
       currentFile = null;
+      currentLeafLikenessScore = 1.0;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
       byId("preview").removeAttribute("src");
@@ -1405,7 +1487,7 @@
       clearResultPanels();
     }
 
-    function applySelectedFile(fileToUse) {
+    async function applySelectedFile(fileToUse) {
       if (fileToUse.size > MAX_BYTES) {
         setUploadError(t("errTooBig"));
         return;
@@ -1420,6 +1502,7 @@
       show(byId("previewWrap"), true, "flex");
       byId("analyzeBtn").disabled = false;
       byId("clearBtn").disabled = false;
+      currentLeafLikenessScore = await computeLeafLikenessFromUrl(previewUrl);
     }
 
     async function chooseFile(file) {
@@ -1432,12 +1515,12 @@
         return;
       }
 
-      applySelectedFile(file);
+      await applySelectedFile(file);
 
       if (file.size > TARGET_MAX_BYTES) {
         var resized = await resizeImageIfNeeded(file);
         if (currentFile === file && resized && resized !== file) {
-          applySelectedFile(resized);
+          await applySelectedFile(resized);
         }
       }
 
@@ -1564,7 +1647,8 @@
       var pctNum = Math.max(0, Math.min(100, Number(data.confidence)));
       var pctStr = pctNum.toFixed(1);
       var hasPlantSpecies = Boolean(data.plant && String(data.plant).trim().length > 0);
-      var isUncertain = !hasPlantSpecies || Boolean(data.low_confidence) || pctNum < MIN_VALID_CONFIDENCE;
+      var looksLikeNonPlant = currentLeafLikenessScore < MIN_LEAF_SCORE;
+      var isUncertain = !hasPlantSpecies || Boolean(data.low_confidence) || pctNum < MIN_VALID_CONFIDENCE || looksLikeNonPlant;
       isValidLeafResult = !isUncertain;
 
       var banner = byId("diagnosisBanner");
@@ -1621,7 +1705,7 @@
 
       var list = byId("otherList");
       list.innerHTML = "";
-      var others = (data.top || []).slice(1);
+      var others = isUncertain ? [] : (data.top || []).slice(1);
       for (var i = 0; i < others.length; i++) {
         var item = others[i];
         var li = document.createElement("li");
@@ -1641,10 +1725,10 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     async function requestExplanation(lang) {
@@ -1668,8 +1752,8 @@
 
       var isUr = currentLang === "ur";
       var pct = Number(lastResult.confidence).toFixed(1);
-      var plant = lastResult.plant || t("unconfirmedSpecies");
-      var condition = lastResult.status || lastResult.label || "";
+      var plant = isValidLeafResult ? (lastResult.plant || t("unconfirmedSpecies")) : t("unconfirmedSpecies");
+      var condition = isValidLeafResult ? (lastResult.status || lastResult.label || "") : t("giveClearLeaf");
       var summary = byId("summaryText").textContent || "";
 
       var explanationText = byId("explanation").textContent.trim();
