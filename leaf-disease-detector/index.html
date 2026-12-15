@@ -284,8 +284,6 @@
       background: var(--mint-soft);
     }
 
-    .dropzone input[type="file"] { display: none; }
-
     .upload-icon {
       width: 42px;
       height: 42px;
@@ -309,7 +307,7 @@
       font-size: 0.8rem;
     }
 
-    /* Live Camera Modal / Box */
+    /* Live Camera Box */
     .camera-box {
       display: none;
       margin-top: 12px;
@@ -933,6 +931,9 @@
           <span class="step-badge" data-i18n="step1">Step 1 • Upload / Camera</span>
         </div>
 
+        <input type="file" id="fileInput" accept="image/*" style="display:none;">
+        <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" style="display:none;">
+
         <div class="source-row">
           <button type="button" class="btn-source" id="uploadTriggerBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -951,9 +952,7 @@
           </button>
         </div>
 
-        <label class="dropzone" id="dropzone" for="fileInput">
-          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
-          <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" style="display:none;">
+        <div class="dropzone" id="dropzone" role="button" tabindex="0">
           <span class="upload-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -963,7 +962,7 @@
           </span>
           <span class="dropzone-title" data-i18n="dropTitle">Drop a leaf image here or click to browse</span>
           <span class="dropzone-hint" data-i18n="dropHint">Supports JPG, PNG, or WEBP (auto-resized if large)</span>
-        </label>
+        </div>
 
         <div class="camera-box" id="cameraBox">
           <video id="cameraVideo" class="camera-video" autoplay playsinline muted></video>
@@ -1120,7 +1119,6 @@
     const MAX_BYTES = 4 * 1024 * 1024;
     const TARGET_MAX_DIM = 1280;
     const TARGET_MAX_BYTES = 1.5 * 1024 * 1024;
-    const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
     const MIN_VALID_CONFIDENCE = 50.0;
 
     const I18N = {
@@ -1175,9 +1173,9 @@
         diseaseSummary: (pct, cond) => `${pct}% Disease Detected (${cond})`,
         invalidSummary: (pct) => `${pct}% Unreliable Match (No Plant Species Confirmed)`,
         errNoFile: "Choose or capture an image file to continue.",
-        errBadType: "This file is not an image we can read. Please upload a JPG, PNG, or WEBP photo.",
+        errBadType: "Please choose a valid image file (JPG, PNG, or WEBP).",
         errEmpty: "This file is empty. Choose another image.",
-        errTooBig: "This image could not be compressed below 4 MB. Choose a smaller photo.",
+        errTooBig: "This image is over 4 MB even after resizing. Choose a smaller photo.",
         errCamera: "Camera could not be opened. Please allow camera permission or use Upload Photo.",
         errNetwork: "Could not reach the server. Check your connection and try again.",
         errAnalyze: "The image could not be analyzed. Please try again.",
@@ -1244,9 +1242,9 @@
         diseaseSummary: (pct, cond) => `${pct}% بیماری کی نشاندہی (${cond})`,
         invalidSummary: (pct) => `${pct}% غیر یقینی نتیجہ (پودے کی قسم تصدیق نہیں ہوئی)`,
         errNoFile: "جاری رکھنے کے لیے تصویر منتخب کریں یا کیمرے سے لیں۔",
-        errBadType: "یہ فائل درست تصویر نہیں ہے۔ براہ کرم JPG، PNG یا WEBP تصویر دیں۔",
+        errBadType: "براہ کرم درست تصویر (JPG، PNG یا WEBP) منتخب کریں۔",
         errEmpty: "یہ فائل خالی ہے۔ کوئی اور تصویر منتخب کریں۔",
-        errTooBig: "تصویر 4 MB سے کم نہیں ہو سکی۔ براہ کرم چھوٹی تصویر منتخب کریں۔",
+        errTooBig: "تصویر 4 MB سے بڑی ہے۔ براہ کرم چھوٹی تصویر منتخب کریں۔",
         errCamera: "کیمرہ شروع نہیں ہو سکا۔ براہ کرم کیمرے کی اجازت دیں یا تصویر اپ لوڈ کریں۔",
         errNetwork: "سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
         errAnalyze: "تصویر کا تجزیہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
@@ -1327,10 +1325,10 @@
 
     function basicFileCheck(file) {
       if (!file) return t("errNoFile");
-      const looksLikeImage = /\.(jpe?g|png|webp)$/i.test(file.name);
-      const typeOk = ACCEPTED_TYPES.includes(file.type) || (!file.type && looksLikeImage);
-      if (!typeOk) return t("errBadType");
       if (file.size === 0) return t("errEmpty");
+      const isImageMime = file.type && file.type.startsWith("image/");
+      const looksLikeImage = /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
+      if (!isImageMime && !looksLikeImage) return t("errBadType");
       return "";
     }
 
@@ -1344,43 +1342,47 @@
         };
         img.onerror = () => {
           URL.revokeObjectURL(url);
-          reject(new Error(t("errBadType")));
+          reject(new Error("Image decode failed"));
         };
         img.src = url;
       });
     }
 
     async function resizeImageIfNeeded(file) {
-      const img = await loadImageFromFile(file);
-      let { width, height } = img;
-      const maxSide = Math.max(width, height);
+      try {
+        const img = await loadImageFromFile(file);
+        let { width, height } = img;
+        if (!width || !height) return file;
 
-      if (maxSide > TARGET_MAX_DIM) {
-        const scale = TARGET_MAX_DIM / maxSide;
-        width = Math.round(width * scale);
-        height = Math.round(height * scale);
-      }
+        const maxSide = Math.max(width, height);
+        const needsResize = maxSide > TARGET_MAX_DIM || file.size > TARGET_MAX_BYTES;
+        if (!needsResize) return file;
 
-      if (maxSide <= TARGET_MAX_DIM && file.size <= TARGET_MAX_BYTES && ACCEPTED_TYPES.includes(file.type)) {
+        if (maxSide > TARGET_MAX_DIM) {
+          const scale = TARGET_MAX_DIM / maxSide;
+          width = Math.max(1, Math.round(width * scale));
+          height = Math.max(1, Math.round(height * scale));
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        let quality = 0.85;
+        let blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", quality));
+        while (blob && blob.size > TARGET_MAX_BYTES && quality > 0.5) {
+          quality -= 0.1;
+          blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", quality));
+        }
+
+        if (!blob) return file;
+        const baseName = file.name.replace(/\.[^.]+$/, "") || "leaf";
+        return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+      } catch {
         return file;
       }
-
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, width, height);
-
-      let quality = 0.85;
-      let blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", quality));
-      while (blob && blob.size > TARGET_MAX_BYTES && quality > 0.5) {
-        quality -= 0.1;
-        blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", quality));
-      }
-
-      if (!blob) return file;
-      const baseName = file.name.replace(/\.[^.]+$/, "") || "leaf";
-      return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
     }
 
     function networkMessage(err) {
@@ -1403,12 +1405,20 @@
       setExplainError("");
     }
 
-    function reset() {
-      stopCamera();
-      currentFile = null;
+    function clearResultPanels() {
       lastResult = null;
       lastExplanationLang = null;
       isValidLeafResult = false;
+      show($("explainBlockedNote"), false);
+      show($("loading"), false);
+      show($("result"), false);
+      show($("emptyState"), true);
+      resetExplanation();
+    }
+
+    function reset() {
+      stopCamera();
+      currentFile = null;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
       $("preview").removeAttribute("src");
@@ -1420,39 +1430,40 @@
       $("analyzeBtn").disabled = true;
       $("clearBtn").disabled = true;
       $("explainBtn").disabled = false;
-      show($("explainBlockedNote"), false);
       setUploadError("");
-      show($("loading"), false);
-      show($("result"), false);
-      show($("emptyState"), true);
-      resetExplanation();
+      clearResultPanels();
     }
 
     async function chooseFile(file) {
-      reset();
+      stopCamera();
+      setUploadError("");
+      clearResultPanels();
+
       const problem = basicFileCheck(file);
       if (problem) {
         setUploadError(problem);
         return;
       }
-      try {
-        const processedFile = await resizeImageIfNeeded(file);
-        if (processedFile.size > MAX_BYTES) {
-          setUploadError(t("errTooBig"));
-          return;
-        }
-        currentFile = processedFile;
-        previewUrl = URL.createObjectURL(currentFile);
-        $("preview").src = previewUrl;
-        $("gradOrigImg").src = previewUrl;
-        $("fileName").textContent = currentFile.name;
-        $("fileSize").textContent = Math.max(1, Math.round(currentFile.size / 1024)) + " KB";
-        show($("previewWrap"), true);
-        $("analyzeBtn").disabled = false;
-        $("clearBtn").disabled = false;
-      } catch (err) {
-        setUploadError(err.message || t("errBadType"));
+
+      const processedFile = await resizeImageIfNeeded(file);
+      if (processedFile.size > MAX_BYTES) {
+        setUploadError(t("errTooBig"));
+        return;
       }
+
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      currentFile = processedFile;
+      previewUrl = URL.createObjectURL(currentFile);
+      $("preview").src = previewUrl;
+      $("gradOrigImg").src = previewUrl;
+      $("fileName").textContent = currentFile.name;
+      $("fileSize").textContent = Math.max(1, Math.round(currentFile.size / 1024)) + " KB";
+      show($("previewWrap"), true);
+      $("analyzeBtn").disabled = false;
+      $("clearBtn").disabled = false;
+
+      $("fileInput").value = "";
+      $("mobileCameraInput").value = "";
     }
 
     const isTouchOrMobile = () =>
@@ -1991,12 +2002,24 @@
       stopCamera();
       $("fileInput").click();
     });
+    $("dropzone").addEventListener("click", () => {
+      stopCamera();
+      $("fileInput").click();
+    });
+    $("dropzone").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        stopCamera();
+        $("fileInput").click();
+      }
+    });
+
     $("cameraTriggerBtn").addEventListener("click", openCamera);
     $("capturePhotoBtn").addEventListener("click", captureCameraPhoto);
     $("closeCameraBtn").addEventListener("click", stopCamera);
 
     $("mobileCameraInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (file) chooseFile(file);
     });
 
@@ -2008,7 +2031,7 @@
     // PDF button
     $("pdfBtn").addEventListener("click", generatePdfReport);
 
-    // File selection and drag and drop
+    // Drag and drop
     const dropzone = $("dropzone");
     ["dragenter", "dragover"].forEach((evt) =>
       dropzone.addEventListener(evt, (e) => {
@@ -2023,11 +2046,11 @@
       })
     );
     dropzone.addEventListener("drop", (e) => {
-      const file = e.dataTransfer.files[0];
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (file) chooseFile(file);
     });
     $("fileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (file) chooseFile(file);
     });
     $("clearBtn").addEventListener("click", reset);
