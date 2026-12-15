@@ -27,7 +27,7 @@
       --shadow: 0 12px 28px -12px rgba(20, 56, 32, 0.14);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -849,7 +849,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -1295,7 +1295,6 @@
     }
 
     function heatColor(v) {
-      // v in [0, 1] -> blue -> green -> yellow -> red
       const clamped = Math.max(0, Math.min(1, v));
       let r = 0, g = 0, b = 0;
       if (clamped < 0.35) {
@@ -1330,7 +1329,6 @@
         wCtx.drawImage(img, 0, 0, w, h);
         const srcData = wCtx.getImageData(0, 0, w, h).data;
 
-        // Compute local contrast/edge/color-variation response map
         const heat = new Float32Array(w * h);
         let maxVal = 1e-5;
         for (let y = 1; y < h - 1; y++) {
@@ -1348,7 +1346,6 @@
                        Math.abs(srcData[dIdx + 1] - srcData[uIdx + 1]) +
                        Math.abs(srcData[dIdx + 2] - srcData[uIdx + 2]);
 
-            // Slight center-leaf weighting + lesion/spot contrast
             const cx = (x - w / 2) / (w / 2);
             const cy = (y - h / 2) / (h / 2);
             const centerWeight = Math.max(0.35, 1.0 - 0.35 * (cx * cx + cy * cy));
@@ -1358,7 +1355,6 @@
           }
         }
 
-        // Smooth with box blur for Grad-CAM-like blob regions
         const smooth = new Float32Array(w * h);
         const rad = 7;
         for (let y = 0; y < h; y++) {
@@ -1552,21 +1548,17 @@
       win.document.close();
     }
 
-    // Language toggle
     $("langBtn").addEventListener("click", () => {
       currentLang = currentLang === "en" ? "ur" : "en";
       applyTranslations();
     });
 
-    // Grad view tabs
     $("tabBoth").addEventListener("click", () => setGradView("both"));
     $("tabHeat").addEventListener("click", () => setGradView("heat"));
     $("tabOrig").addEventListener("click", () => setGradView("orig"));
 
-    // PDF button
     $("pdfBtn").addEventListener("click", generatePdfReport);
 
-    // File selection and drag and drop
     const dropzone = $("dropzone");
     ["dragenter", "dragover"].forEach((evt) =>
       dropzone.addEventListener(evt, (e) => {
@@ -1591,7 +1583,6 @@
     $("clearBtn").addEventListener("click", reset);
     $("resultClearBtn").addEventListener("click", reset);
 
-    // Analyze
     $("analyzeBtn").addEventListener("click", async () => {
       if (!currentFile) return;
       setUploadError("");
@@ -1618,7 +1609,6 @@
       }
     });
 
-    // Explain
     $("explainBtn").addEventListener("click", async () => {
       if (!lastResult || !isValidLeafResult) return;
       const btn = $("explainBtn");
