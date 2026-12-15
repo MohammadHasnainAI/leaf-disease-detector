@@ -63,13 +63,7 @@ def describe(label):
 
 def preprocess(img, input_shape):
     img = img.resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR)
-    x = np.asarray(img, dtype=np.float32) / 255.0
-    if NORMALIZE == "imagenet":
-        mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
-        std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
-        x = (x - mean) / std
-    else:
-        x = x * 2.0 - 1.0
+    x = np.asarray(img, dtype=np.float32)
     x = x[np.newaxis, ...]  # NHWC
     if len(input_shape) == 4 and input_shape[1] == 3:  # model expects NCHW
         x = np.transpose(x, (0, 3, 1, 2))
