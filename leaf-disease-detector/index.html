@@ -1324,7 +1324,6 @@
       });
     }
 
-    // Heuristic foliage/leaf check to catch non-plant photos (like people/shelves/rooms)
     function computeLeafLikenessFromUrl(imgSrc) {
       return new Promise(function(resolve) {
         if (!imgSrc) {
@@ -1356,7 +1355,6 @@
 
             var total = w * h;
             var greenOrOlive = 0;
-            var highEdgeRowsOrCols = 0;
             var edgeSum = 0;
 
             for (var y = 0; y < h; y++) {
@@ -1366,7 +1364,6 @@
                 var g = data[idx + 1];
                 var b = data[idx + 2];
 
-                // Foliage spans green leaves, yellow-green chlorosis, and olive/russet spots
                 var isGreenDominant = (g > r + 6) && (g > b + 6) && (g > 35);
                 var isOliveOrChlorotic = (g >= r - 10) && (r >= 45) && (g >= 45) && (b < Math.min(r, g) * 0.78);
                 if (isGreenDominant || isOliveOrChlorotic) {
@@ -1382,8 +1379,6 @@
 
             var foliageRatio = greenOrOlive / total;
             var avgEdge = edgeSum / (total * 3);
-
-            // Busy indoor shelves/crowds have very high pixel-to-pixel contrast with low foliage ratio
             var busyPenalty = (avgEdge > 36 && foliageRatio < 0.30) ? 0.35 : 0.0;
             var score = Math.max(0, Math.min(1, foliageRatio * 1.65 - busyPenalty));
             resolve(score);
@@ -1723,14 +1718,6 @@
       show(byId("result"), true);
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
-    }
-
     async function requestExplanation(lang) {
       if (!lastResult || !isValidLeafResult) return "";
       var res = await fetch("/api/explain", {
@@ -1747,11 +1734,25 @@
       return data.explanation || "";
     }
 
+    function addMetricCard(doc, parent, labelText, valueText) {
+      var card = doc.createElement("div");
+      card.className = "metric-card";
+      var lbl = doc.createElement("span");
+      lbl.className = "metric-label";
+      lbl.textContent = labelText;
+      var val = doc.createElement("span");
+      val.className = "metric-val";
+      val.textContent = valueText;
+      card.appendChild(lbl);
+      card.appendChild(val);
+      parent.appendChild(card);
+    }
+
     async function generatePdfReport() {
       if (!lastResult) return;
 
       var isUr = currentLang === "ur";
-      var pct = Number(lastResult.confidence).toFixed(1);
+      var pct = Number(lastResult.confidence).toFixed(1) + "%";
       var plant = isValidLeafResult ? (lastResult.plant || t("unconfirmedSpecies")) : t("unconfirmedSpecies");
       var condition = isValidLeafResult ? (lastResult.status || lastResult.label || "") : t("giveClearLeaf");
       var summary = byId("summaryText").textContent || "";
@@ -1778,11 +1779,6 @@
         explanationText = t("pdfNoExplain");
       }
 
-      var altNodes = Array.prototype.slice.call(byId("otherList").querySelectorAll("li"), 0, 3);
-      var alts = altNodes.map(function(li) {
-        return "<li><span>" + escapeHtml(li.children[0].textContent) + "</span><strong>" + escapeHtml(li.children[1].textContent) + "</strong></li>";
-      }).join("");
-
       var gradDataUrl = "";
       try {
         gradDataUrl = byId("gradCanvas").toDataURL("image/png");
@@ -1796,49 +1792,140 @@
         return;
       }
 
-      var fontFamily = isUr
-        ? '"Noto Nastaliq Urdu", "Plus Jakarta Sans", Arial, sans-serif'
-        : '"Plus Jakarta Sans", Arial, sans-serif';
+      var doc = win.document;
+      doc.open();
+      doc.close();
+      doc.documentElement.lang = isUr ? "ur" : "en";
+      doc.documentElement.dir = isUr ? "rtl" : "ltr";
+      doc.title = t("pdfTitle");
 
-      win.document.write(
-        '<!DOCTYPE html><html lang="' + (isUr ? "ur" : "en") + '" dir="' + (isUr ? "rtl" : "ltr") + '"><head><meta charset="UTF-8">' +
-        "<title>" + escapeHtml(t("pdfTitle")) + "</title>" +
-        '<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">' +
-        "<style>@page{size:A4 portrait;margin:12mm;}*{box-sizing:border-box;}body{font-family:" + fontFamily + ";margin:0;padding:0;color:#122117;background:#fff;font-size:" + (isUr ? "13px" : "12.5px") + ";line-height:" + (isUr ? "1.8" : "1.45") + ";}" +
-        ".sheet{border:1px solid #d5e0d8;border-radius:10px;padding:16px 18px;}" +
-        ".header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid #143820;}" +
-        ".header h1{margin:0;font-size:" + (isUr ? "18px" : "17px") + ";color:#143820;}" +
-        ".metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;}" +
-        ".metric-card{background:#f5f9f6;border:1px solid #dce6df;border-radius:8px;padding:9px 12px;}" +
-        ".metric-label{display:block;font-size:11px;color:#55685c;margin-bottom:2px;}" +
-        ".metric-val{font-size:13.5px;font-weight:700;color:#143820;}" +
-        ".section{border:1px solid #dce6df;border-radius:8px;padding:10px 12px;margin-bottom:12px;background:#fafcfb;}" +
-        ".section-title{margin:0 0 6px;font-size:12px;font-weight:700;color:#143820;}" +
-        ".imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}" +
-        ".img-box{text-align:center;background:#fff;border:1px solid #dce6df;border-radius:8px;padding:6px;}" +
-        ".img-box img{display:block;max-width:100%;height:145px;margin:0 auto 4px;object-fit:contain;}" +
-        ".alt-list{margin:0;padding:0;list-style:none;}" +
-        ".alt-list li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e7efe9;font-size:12px;}" +
-        ".explain-text{margin:0;white-space:pre-line;}" +
-        ".footer{margin-top:10px;padding-top:8px;border-top:1px solid #dce6df;font-size:10.5px;color:#55685c;text-align:center;}" +
-        "</style></head><body><div class='sheet'>" +
-        "<div class='header'><h1>" + escapeHtml(t("pdfTitle")) + "</h1><span>" + escapeHtml(new Date().toLocaleString()) + "</span></div>" +
-        "<div class='metrics-grid'>" +
-        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfPlant")) + "</span><span class='metric-val'>" + escapeHtml(plant) + "</span></div>" +
-        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfCondition")) + "</span><span class='metric-val'>" + escapeHtml(condition) + "</span></div>" +
-        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfConfidence")) + "</span><span class='metric-val'>" + escapeHtml(pct) + "%</span></div>" +
-        "<div class='metric-card'><span class='metric-label'>" + escapeHtml(t("pdfSummary")) + "</span><span class='metric-val'>" + escapeHtml(summary) + "</span></div>" +
-        "</div>" +
-        ((previewUrl || gradDataUrl) ? ("<div class='section'><h2 class='section-title'>" + escapeHtml(t("pdfImages")) + "</h2><div class='imgs'>" +
-          (previewUrl ? ("<div class='img-box'><img src='" + previewUrl + "'><div>" + escapeHtml(t("origCaption")) + "</div></div>") : "") +
-          ((gradDataUrl && isValidLeafResult) ? ("<div class='img-box'><img src='" + gradDataUrl + "'><div>" + escapeHtml(t("heatCaption")) + "</div></div>") : "") +
-        "</div></div>") : "") +
-        (alts ? ("<div class='section'><h2 class='section-title'>" + escapeHtml(t("pdfAlts")) + "</h2><ul class='alt-list'>" + alts + "</ul></div>") : "") +
-        "<div class='section'><h2 class='section-title'>" + escapeHtml(t("pdfExplain")) + "</h2><p class='explain-text'>" + escapeHtml(explanationText) + "</p></div>" +
-        "<div class='footer'>" + escapeHtml(t("footerNote")) + "</div>" +
-        "</div><script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>"
-      );
-      win.document.close();
+      var style = doc.createElement("style");
+      style.textContent =
+        "@page { size: A4 portrait; margin: 12mm; }" +
+        "* { box-sizing: border-box; }" +
+        "body { font-family: system-ui, -apple-system, Arial, sans-serif; margin: 0; padding: 0; color: #122117; background: #fff; font-size: 13px; line-height: 1.5; }" +
+        ".sheet { border: 1px solid #d5e0d8; border-radius: 10px; padding: 16px 18px; }" +
+        ".header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 2px solid #143820; }" +
+        ".header h1 { margin: 0; font-size: 17px; color: #143820; }" +
+        ".metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }" +
+        ".metric-card { background: #f5f9f6; border: 1px solid #dce6df; border-radius: 8px; padding: 9px 12px; }" +
+        ".metric-label { display: block; font-size: 11px; color: #55685c; margin-bottom: 2px; }" +
+        ".metric-val { font-size: 13.5px; font-weight: 700; color: #143820; }" +
+        ".section { border: 1px solid #dce6df; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: #fafcfb; }" +
+        ".section-title { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: #143820; }" +
+        ".imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }" +
+        ".img-box { text-align: center; background: #fff; border: 1px solid #dce6df; border-radius: 8px; padding: 6px; }" +
+        ".img-box img { display: block; max-width: 100%; height: 145px; margin: 0 auto 4px; object-fit: contain; }" +
+        ".alt-list { margin: 0; padding: 0; list-style: none; }" +
+        ".alt-list li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #e7efe9; font-size: 12px; }" +
+        ".explain-text { margin: 0; white-space: pre-line; }" +
+        ".footer { margin-top: 10px; padding-top: 8px; border-top: 1px solid #dce6df; font-size: 10.5px; color: #55685c; text-align: center; }";
+      doc.head.appendChild(style);
+
+      var sheet = doc.createElement("div");
+      sheet.className = "sheet";
+
+      var header = doc.createElement("div");
+      header.className = "header";
+      var h1 = doc.createElement("h1");
+      h1.textContent = t("pdfTitle");
+      var dateSpan = doc.createElement("span");
+      dateSpan.textContent = new Date().toLocaleString();
+      header.appendChild(h1);
+      header.appendChild(dateSpan);
+      sheet.appendChild(header);
+
+      var grid = doc.createElement("div");
+      grid.className = "metrics-grid";
+      addMetricCard(doc, grid, t("pdfPlant"), plant);
+      addMetricCard(doc, grid, t("pdfCondition"), condition);
+      addMetricCard(doc, grid, t("pdfConfidence"), pct);
+      addMetricCard(doc, grid, t("pdfSummary"), summary);
+      sheet.appendChild(grid);
+
+      if (previewUrl || (gradDataUrl && isValidLeafResult)) {
+        var imgSec = doc.createElement("div");
+        imgSec.className = "section";
+        var imgTitle = doc.createElement("h2");
+        imgTitle.className = "section-title";
+        imgTitle.textContent = t("pdfImages");
+        imgSec.appendChild(imgTitle);
+
+        var imgs = doc.createElement("div");
+        imgs.className = "imgs";
+        if (previewUrl) {
+          var box1 = doc.createElement("div");
+          box1.className = "img-box";
+          var im1 = doc.createElement("img");
+          im1.src = previewUrl;
+          var cap1 = doc.createElement("div");
+          cap1.textContent = t("origCaption");
+          box1.appendChild(im1);
+          box1.appendChild(cap1);
+          imgs.appendChild(box1);
+        }
+        if (gradDataUrl && isValidLeafResult) {
+          var box2 = doc.createElement("div");
+          box2.className = "img-box";
+          var im2 = doc.createElement("img");
+          im2.src = gradDataUrl;
+          var cap2 = doc.createElement("div");
+          cap2.textContent = t("heatCaption");
+          box2.appendChild(im2);
+          box2.appendChild(cap2);
+          imgs.appendChild(box2);
+        }
+        imgSec.appendChild(imgs);
+        sheet.appendChild(imgSec);
+      }
+
+      var altNodes = Array.prototype.slice.call(byId("otherList").querySelectorAll("li"), 0, 3);
+      if (altNodes.length > 0) {
+        var altSec = doc.createElement("div");
+        altSec.className = "section";
+        var altTitle = doc.createElement("h2");
+        altTitle.className = "section-title";
+        altTitle.textContent = t("pdfAlts");
+        altSec.appendChild(altTitle);
+
+        var ul = doc.createElement("ul");
+        ul.className = "alt-list";
+        for (var a = 0; a < altNodes.length; a++) {
+          var row = doc.createElement("li");
+          var s1 = doc.createElement("span");
+          s1.textContent = altNodes[a].children[0].textContent;
+          var s2 = doc.createElement("strong");
+          s2.textContent = altNodes[a].children[1].textContent;
+          row.appendChild(s1);
+          row.appendChild(s2);
+          ul.appendChild(row);
+        }
+        altSec.appendChild(ul);
+        sheet.appendChild(altSec);
+      }
+
+      var expSec = doc.createElement("div");
+      expSec.className = "section";
+      var expTitle = doc.createElement("h2");
+      expTitle.className = "section-title";
+      expTitle.textContent = t("pdfExplain");
+      var expP = doc.createElement("p");
+      expP.className = "explain-text";
+      expP.textContent = explanationText;
+      expSec.appendChild(expTitle);
+      expSec.appendChild(expP);
+      sheet.appendChild(expSec);
+
+      var foot = doc.createElement("div");
+      foot.className = "footer";
+      foot.textContent = t("footerNote");
+      sheet.appendChild(foot);
+
+      doc.body.appendChild(sheet);
+      setTimeout(function() {
+        win.focus();
+        win.print();
+      }, 300);
     }
 
     byId("langBtn").addEventListener("click", function() {
