@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LeafGuard AI — Plant Disease Diagnostics | Built by Mohammad Hasnain</title>
+  <title>LeafGuard AI — Plant Disease Diagnostics | Built by Muhammad Hasnain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef2ef;
+      --bg: #edf2ee;
       --forest-dark: #143820;
       --forest-mid: #1d4e2d;
       --forest-bright: #2a6b3f;
@@ -24,7 +24,7 @@
       --warn-soft: #fef2e2;
       --danger: #b42318;
       --danger-soft: #fef3f2;
-      --shadow: 0 12px 28px -12px rgba(20, 56, 32, 0.14);
+      --shadow: 0 10px 24px -12px rgba(20, 56, 32, 0.12);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -34,8 +34,8 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      font-size: 14.5px;
-      line-height: 1.55;
+      font-size: 14px;
+      line-height: 1.5;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -44,7 +44,7 @@
 
     body.lang-ur {
       font-family: "Noto Nastaliq Urdu", "Plus Jakarta Sans", sans-serif;
-      line-height: 1.95;
+      line-height: 1.9;
     }
 
     /* Top Bar */
@@ -58,13 +58,13 @@
     }
 
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 9px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -73,15 +73,15 @@
       align-items: center;
       gap: 9px;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       letter-spacing: -0.02em;
       color: #ffffff;
     }
 
     .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       background: var(--forest-bright);
       border: 1px solid rgba(121, 209, 147, 0.35);
       color: var(--mint);
@@ -93,7 +93,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -101,18 +101,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--mint);
       background: rgba(121, 209, 147, 0.14);
       border: 1px solid rgba(121, 209, 147, 0.28);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--mint);
     }
@@ -121,9 +121,9 @@
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 6px 13px;
-      border-radius: 9px;
-      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -134,41 +134,41 @@
 
     /* Main Container */
     main {
-      max-width: 1180px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 18px 20px 36px;
+      padding: 14px 18px 28px;
       flex: 1;
     }
 
-    /* Hero Banner */
+    /* Compact Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 65%, var(--forest-bright) 100%);
       color: #ffffff;
-      border-radius: 18px;
-      padding: 20px 24px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     .hero-eyebrow {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--mint);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .hero h1 {
-      margin: 0 0 4px;
-      font-size: 1.5rem;
+      margin: 0 0 2px;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
@@ -176,49 +176,51 @@
 
     .hero p {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       color: rgba(255, 255, 255, 0.86);
-      max-width: 62ch;
+      max-width: 66ch;
     }
 
     .author-line {
-      margin-top: 8px !important;
-      font-size: 0.8rem !important;
+      margin-top: 4px !important;
+      font-size: 0.76rem !important;
       font-weight: 600;
       color: var(--mint) !important;
     }
 
     .specs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .spec-tag {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
       font-weight: 600;
       color: #ffffff;
     }
 
-    /* Workspace Grid */
+    /* Balanced Workspace Grid */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 16px;
+      align-items: stretch;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .card-header {
@@ -226,37 +228,37 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .card-title {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--forest-dark);
     }
 
     .step-badge {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--forest-mid);
       background: var(--mint-soft);
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .btn-source {
       width: 100%;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: var(--surface-tint);
       color: var(--forest-dark);
       border: 1px solid #bfd3c5;
-      padding: 9px 12px;
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      font-size: 0.84rem;
     }
 
     .btn-source:hover:not(:disabled) {
@@ -271,8 +273,8 @@
       align-items: center;
       justify-content: center;
       border: 2px dashed #9fc3aa;
-      border-radius: 13px;
-      padding: 22px 16px;
+      border-radius: 12px;
+      padding: 16px 14px;
       text-align: center;
       cursor: pointer;
       background: var(--surface-tint);
@@ -294,76 +296,95 @@
     }
 
     .upload-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--forest-dark);
       color: var(--mint);
       display: grid;
       place-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 7px;
     }
 
     .dropzone-title {
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       color: var(--ink);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .dropzone-hint {
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
     /* Preview Frame */
     .preview-wrap {
       display: none;
-      margin-top: 14px;
-      border-radius: 12px;
+      margin-top: 12px;
+      border-radius: 11px;
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--forest-dark);
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .preview {
       display: block;
       width: 100%;
-      max-height: 220px;
+      height: 230px;
+      max-height: 250px;
       object-fit: contain;
+      padding: 8px;
     }
 
     .file-meta {
       background: var(--surface-tint);
       border-top: 1px solid var(--line);
-      padding: 7px 12px;
-      font-size: 0.78rem;
+      padding: 6px 11px;
+      font-size: 0.75rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      word-break: break-all;
     }
 
-    /* Buttons */
+    .file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .file-size {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--forest-dark);
+    }
+
+    /* Aligned Action Row */
     .actions {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: stretch;
     }
 
     button {
       font: inherit;
       font-weight: 600;
       border: 0;
-      border-radius: 10px;
-      padding: 10px 16px;
+      border-radius: 9px;
+      padding: 9px 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: all 0.15s ease;
     }
 
@@ -396,10 +417,10 @@
 
     .message {
       display: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 12px;
-      font-size: 0.86rem;
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-top: 10px;
+      font-size: 0.82rem;
       font-weight: 500;
     }
 
@@ -412,17 +433,18 @@
     /* Empty / Loading State */
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 40px 16px;
       border: 1px dashed var(--line);
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--surface-tint);
       color: var(--muted);
+      margin: auto 0;
     }
 
     .empty-icon {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 8px;
       border-radius: 50%;
       background: var(--mint-soft);
       color: var(--forest-mid);
@@ -432,32 +454,33 @@
 
     .empty-state h3 {
       margin: 0 0 4px;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: var(--ink);
     }
 
     .empty-state p {
       margin: 0 auto;
-      max-width: 36ch;
-      font-size: 0.85rem;
+      max-width: 38ch;
+      font-size: 0.82rem;
     }
 
     .loading-box {
       display: none;
       text-align: center;
-      padding: 36px 16px;
-      border-radius: 13px;
+      padding: 40px 16px;
+      border-radius: 12px;
       background: var(--surface-tint);
       border: 1px solid var(--line);
+      margin: auto 0;
     }
 
     .spinner {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border: 3px solid var(--mint-soft);
       border-top-color: var(--forest-mid);
       border-radius: 50%;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       animation: spin 0.8s linear infinite;
     }
 
@@ -471,12 +494,12 @@
     .diagnosis-banner {
       background: var(--forest-dark);
       color: #ffffff;
-      border-radius: 13px;
-      padding: 14px 16px;
+      border-radius: 11px;
+      padding: 11px 14px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -486,7 +509,7 @@
 
     .plant-label {
       margin: 0;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -498,16 +521,16 @@
     }
 
     .condition-title {
-      margin: 2px 0 0;
-      font-size: 1.25rem;
+      margin: 1px 0 0;
+      font-size: 1.12rem;
       font-weight: 700;
       color: #ffffff;
     }
 
     .badge {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -518,24 +541,23 @@
 
     /* Confidence Bar */
     .confidence-box {
-      margin-top: 14px;
+      margin-top: 10px;
     }
 
     .meter-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .meter-label { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
-    .meter-value { font-size: 1.12rem; font-weight: 700; color: var(--forest-dark); font-variant-numeric: tabular-nums; }
+    .meter-label { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+    .meter-value { font-size: 0.98rem; font-weight: 700; color: var(--forest-dark); font-variant-numeric: tabular-nums; }
 
     .bar-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       background: #e3ece5;
       border-radius: 999px;
       overflow: hidden;
@@ -555,20 +577,20 @@
 
     /* Summary Bar + Clear Button */
     .summary-bar {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 11px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface-tint);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .summary-text {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--forest-dark);
     }
@@ -577,45 +599,43 @@
     .summary-text.is-invalid { color: var(--danger); }
 
     .btn-clear-sm {
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      border-radius: 7px;
       background: #e7efe9;
       color: var(--ink);
     }
 
     .btn-clear-sm:hover { background: #d7e4db; }
 
-    .invalid-note {
+    .invalid-note,
+    .low-note {
       display: none;
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid #fecdca;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 12px;
-      font-size: 0.84rem;
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-top: 10px;
+      font-size: 0.8rem;
       font-weight: 500;
     }
 
+    .invalid-note {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+    }
+
     .low-note {
-      display: none;
       background: var(--warn-soft);
       color: var(--warn);
       border: 1px solid #f7dec0;
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-top: 12px;
-      font-size: 0.84rem;
-      font-weight: 500;
     }
 
     /* Grad-Style Focus / Region Map Box */
     .grad-box {
       display: none;
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 13px;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface-tint);
     }
@@ -626,26 +646,26 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .grad-title {
       margin: 0;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--forest-dark);
     }
 
     .grad-tabs {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .grad-tab {
-      padding: 5px 10px;
-      font-size: 0.75rem;
-      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      border-radius: 6px;
       background: #e7efe9;
       color: var(--ink);
     }
@@ -658,7 +678,7 @@
     .grad-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .grad-grid.single-view {
@@ -667,7 +687,7 @@
 
     .grad-pane {
       background: var(--forest-dark);
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--line);
     }
@@ -676,22 +696,23 @@
     .grad-pane img {
       display: block;
       width: 100%;
-      max-height: 190px;
+      height: 132px;
       object-fit: contain;
+      padding: 4px;
     }
 
     .grad-caption {
       background: var(--surface);
-      padding: 5px 9px;
-      font-size: 0.74rem;
+      padding: 4px 8px;
+      font-size: 0.71rem;
       font-weight: 600;
       color: var(--muted);
       border-top: 1px solid var(--line);
     }
 
     .grad-legend {
-      margin-top: 8px;
-      font-size: 0.76rem;
+      margin-top: 6px;
+      font-size: 0.72rem;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -702,18 +723,18 @@
 
     .heat-scale {
       display: inline-block;
-      width: 84px;
-      height: 8px;
+      width: 72px;
+      height: 7px;
       border-radius: 999px;
       background: linear-gradient(90deg, #2563eb, #22c55e, #facc15, #ef4444);
       vertical-align: middle;
-      margin: 0 5px;
+      margin: 0 4px;
     }
 
     /* Top Predictions */
     .sub-heading {
-      margin: 16px 0 8px;
-      font-size: 0.78rem;
+      margin: 12px 0 6px;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -725,7 +746,7 @@
       margin: 0;
       padding: 0;
       border: 1px solid var(--line);
-      border-radius: 11px;
+      border-radius: 9px;
       overflow: hidden;
     }
 
@@ -734,9 +755,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 8px 12px;
+      padding: 6px 10px;
       background: var(--surface);
-      font-size: 0.86rem;
+      font-size: 0.8rem;
     }
 
     .others li + li {
@@ -752,15 +773,16 @@
 
     /* Explanation & PDF Actions */
     .explain-area {
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
     }
 
     .action-stack {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
+      align-items: stretch;
     }
 
     .btn-explain {
@@ -784,22 +806,22 @@
 
     .explain-blocked-note {
       display: none;
-      margin-top: 8px;
-      font-size: 0.82rem;
+      margin-top: 6px;
+      font-size: 0.78rem;
       color: var(--danger);
       font-weight: 500;
     }
 
     .explanation {
       display: none;
-      margin: 12px 0 0;
+      margin: 10px 0 0;
       background: var(--surface-tint);
       border: 1px solid var(--line);
       border-left: 4px solid var(--forest-mid);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      line-height: 1.7;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.6;
       color: var(--ink);
       white-space: pre-line;
     }
@@ -808,42 +830,52 @@
     footer {
       background: var(--forest-dark);
       color: rgba(255, 255, 255, 0.82);
-      padding: 12px 20px;
+      padding: 10px 18px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
-    /* Tablet & Mobile Responsiveness */
-    @media (max-width: 900px) {
+    /* Laptop & Tablet */
+    @media (max-width: 960px) {
       .workspace {
         grid-template-columns: 1fr;
+        align-items: start;
       }
-      .grad-grid {
-        grid-template-columns: 1fr;
+      .preview {
+        height: 210px;
       }
     }
 
+    /* Mobile Screen */
     @media (max-width: 600px) {
       .nav-inner {
-        padding: 10px 14px;
+        padding: 8px 12px;
       }
       main {
-        padding: 14px 12px 28px;
+        padding: 10px 10px 24px;
       }
       .hero {
-        padding: 16px;
-        border-radius: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
       }
       .hero h1 {
-        font-size: 1.25rem;
+        font-size: 1.12rem;
       }
       .card {
-        padding: 15px;
-        border-radius: 14px;
+        padding: 13px;
+        border-radius: 12px;
       }
+      .grad-grid,
       .actions,
       .action-stack {
         grid-template-columns: 1fr;
+      }
+      .preview {
+        height: 190px;
+      }
+      .grad-pane canvas,
+      .grad-pane img {
+        height: 150px;
       }
       button {
         width: 100%;
@@ -865,7 +897,7 @@
     <div class="nav-inner">
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
           </svg>
@@ -885,7 +917,7 @@
         <span class="hero-eyebrow" data-i18n="heroEyebrow">Botanical Vision Diagnostics</span>
         <h1 data-i18n="heroTitle">Show it a leaf. Spot early stress fast.</h1>
         <p data-i18n="heroSub">Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
-        <p class="author-line" data-i18n="builtByLine">Built by Mohammad Hasnain</p>
+        <p class="author-line" data-i18n="builtByLine">Built by Muhammad Hasnain</p>
       </div>
       <div class="specs">
         <span class="spec-tag" data-i18n="specVision">MobileNetV2 Vision</span>
@@ -902,7 +934,7 @@
         </div>
 
         <button type="button" class="btn-source" id="uploadTriggerBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="17 8 12 3 7 8"/>
             <line x1="12" y1="3" x2="12" y2="15"/>
@@ -913,7 +945,7 @@
         <label class="dropzone" id="dropzone" for="fileInput">
           <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/*">
           <span class="upload-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="17 8 12 3 7 8"/>
               <line x1="12" y1="3" x2="12" y2="15"/>
@@ -926,14 +958,14 @@
         <div class="preview-wrap" id="previewWrap">
           <img id="preview" class="preview" alt="Preview of the selected leaf">
           <div class="file-meta">
-            <span id="fileName">leaf.jpg</span>
-            <span id="fileSize">0 KB</span>
+            <span class="file-name" id="fileName">leaf.jpg</span>
+            <span class="file-size" id="fileSize">0 KB</span>
           </div>
         </div>
 
         <div class="actions">
           <button class="btn-primary" id="analyzeBtn" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
             <span data-i18n="analyzeBtn">Analyze Leaf</span>
@@ -953,7 +985,7 @@
 
         <div class="empty-state" id="emptyState">
           <div class="empty-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
               <line x1="16" y1="13" x2="8" y2="13"/>
@@ -967,7 +999,7 @@
         <div class="loading-box" id="loading">
           <div class="spinner" aria-hidden="true"></div>
           <strong data-i18n="loadingTitle">Scanning leaf patterns...</strong>
-          <p style="margin:4px 0 0; color:var(--muted); font-size:0.85rem;" data-i18n="loadingSub">Running MobileNetV2 inference</p>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:0.82rem;" data-i18n="loadingSub">Running MobileNetV2 inference</p>
         </div>
 
         <div class="result" id="result">
@@ -1036,13 +1068,13 @@
           <div class="explain-area">
             <div class="action-stack">
               <button class="btn-explain" id="explainBtn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                 </svg>
                 <span data-i18n="explainBtn">Explain Result with AI</span>
               </button>
               <button type="button" class="btn-pdf" id="pdfBtn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                   <polyline points="14 2 14 8 20 8"/>
                   <line x1="12" y1="18" x2="12" y2="12"/>
@@ -1063,7 +1095,7 @@
   </main>
 
   <footer>
-    <span data-i18n="footerNote">Built by Mohammad Hasnain — This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.</span>
+    <span data-i18n="footerNote">Built by Muhammad Hasnain — This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.</span>
   </footer>
 
   <script>
@@ -1079,7 +1111,7 @@
         heroEyebrow: "Botanical Vision Diagnostics",
         heroTitle: "Show it a leaf. Spot early stress fast.",
         heroSub: "Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.",
-        builtByLine: "Built by Mohammad Hasnain",
+        builtByLine: "Built by Muhammad Hasnain",
         specVision: "MobileNetV2 Vision",
         specXai: "DeepSeek XAI",
         uploadTitle: "Leaf Sample",
@@ -1112,7 +1144,7 @@
         explainingBtn: "Generating AI Explanation...",
         pdfBtn: "Generate PDF Report",
         explainBlocked: "Explainable AI is turned off because no reliable plant species match was found. Upload a valid plant leaf image first.",
-        footerNote: "Built by Mohammad Hasnain — This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.",
+        footerNote: "Built by Muhammad Hasnain — This tool identifies visual patterns in a leaf photo and does not replace a visit to an agricultural expert.",
         healthyBadge: "Normal / Healthy",
         diseaseBadge: "Disease Found",
         invalidBadge: "Uncertain / Non-Plant",
@@ -1129,7 +1161,7 @@
         errAnalyze: "The image could not be analyzed. Please try again.",
         errExplain: "No explanation is available right now. Please try again.",
         langToggle: "اردو",
-        pdfTitle: "LeafGuard AI — Leaf Diagnostic Report (Mohammad Hasnain)",
+        pdfTitle: "LeafGuard AI — Leaf Diagnostic Report (Muhammad Hasnain)",
         pdfPlant: "Plant Species",
         pdfCondition: "Condition / Status",
         pdfConfidence: "Confidence",
@@ -1390,7 +1422,7 @@
       $("gradOrigImg").src = previewUrl;
       $("fileName").textContent = currentFile.name;
       $("fileSize").textContent = Math.max(1, Math.round(currentFile.size / 1024)) + " KB";
-      show($("previewWrap"), true);
+      show($("previewWrap"), true, "flex");
       $("analyzeBtn").disabled = false;
       $("clearBtn").disabled = false;
       $("fileInput").value = "";
@@ -1592,10 +1624,10 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     async function requestExplanation(lang) {
