@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/predict.py": {
+      "maxDuration": 30,
+      "memory": 1024,
+      "includeFiles": "model/**"
+    },
+    "api/explain.py": {
+      "maxDuration": 30,
+      "includeFiles": "model/class_names.json"
+    }
+  }
+}

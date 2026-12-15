@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaf Disease Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #edf2ee;
+      --surface: #ffffff;
+      --ink: #1b2620;
+      --muted: #5b6b61;
+      --line: #d6e0d8;
+      --leaf: #3c6b4e;
+      --leaf-deep: #2b5139;
+      --leaf-soft: #dcebe2;
+      --ochre: #9a6417;
+      --ochre-soft: #f7ecd9;
+      --danger: #a3261b;
+      --danger-soft: #fbeceb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .intro {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    /* Upload area */
+    .dropzone {
+      display: block;
+      border: 1.5px dashed #a9bcae;
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: #f9fbf9;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.is-dragging {
+      border-color: var(--leaf);
+      background: var(--leaf-soft);
+    }
+
+    .dropzone input { display: none; }
+
+    .dropzone-title {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .dropzone-hint {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .preview {
+      display: none;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #eef3ef;
+      margin-top: 18px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 500;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 18px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active:not(:disabled) { transform: scale(0.98); }
+
+    button:focus-visible,
+    .dropzone:focus-within {
+      outline: 2px solid var(--leaf);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--leaf);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--leaf-deep); }
+
+    .btn-secondary {
+      background: #e7eee9;
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover:not(:disabled) { background: #d9e5dd; }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    .message.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .loading {
+      display: none;
+      color: var(--muted);
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Result */
+    .result { display: none; }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .plant-name {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .condition {
+      margin: 2px 0 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.healthy { background: var(--leaf-soft); color: var(--leaf-deep); }
+    .badge.condition-found { background: var(--ochre-soft); color: var(--ochre); }
+
+    /* Confidence meter: 20 segments so the reading is easy to scan */
+    .meter-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 22px 0 8px;
+    }
+
+    .meter-label { color: var(--muted); font-size: 0.95rem; }
+    .meter-value { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .meter {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 3px;
+    }
+
+    .meter span {
+      height: 10px;
+      border-radius: 2px;
+      background: #e3eae5;
+      transition: background-color 0.3s ease;
+    }
+
+    .meter span.on { background: var(--leaf); }
+
+    .low-note {
+      display: none;
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+
+    .others {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+    }
+
+    .others li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+
+    .others li span:last-child {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Explanation */
+    .explain-area {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .explanation {
+      display: none;
+      margin: 14px 0 0;
+      background: #f5f9f6;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.97rem;
+    }
+
+    .explain-error { display: none; }
+
+    .footnote {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Leaf Disease Detector</h1>
+    <p class="intro">Upload a clear photo of a single leaf. The model will name the leaf and its condition, and tell you how sure it is.</p>
+
+    <section class="panel">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+        <span class="dropzone-title">Choose a leaf photo</span>
+        <span class="dropzone-hint">Drag one here or click to browse. JPG, PNG or WEBP, up to 4 MB.</span>
+      </label>
+
+      <img id="preview" class="preview" alt="Preview of the selected leaf">
+
+      <div class="actions">
+        <button class="btn-primary" id="analyzeBtn" disabled>Analyze leaf</button>
+        <button class="btn-secondary" id="clearBtn" disabled>Clear</button>
+      </div>
+
+      <div class="message error" id="uploadError" role="alert"></div>
+      <div class="loading" id="loading" aria-live="polite">Analyzing the leaf...</div>
+    </section>
+
+    <section class="panel result" id="result" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="plant-name" id="plantName"></p>
+          <h2 class="condition" id="condition"></h2>
+        </div>
+        <span class="badge" id="badge"></span>
+      </div>
+
+      <div class="meter-row">
+        <span class="meter-label">Confidence</span>
+        <span class="meter-value" id="confidenceValue"></span>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+
+      <div class="low-note" id="lowNote">The model is not very sure about this photo. A closer, well-lit shot of one leaf usually helps.</div>
+
+      <ul class="others" id="otherList"></ul>
+
+      <div class="explain-area">
+        <button class="btn-secondary" id="explainBtn">Explain Result</button>
+        <div class="message error explain-error" id="explainError" role="alert"></div>
+        <p class="explanation" id="explanation"></p>
+      </div>
+    </section>
+
+    <p class="footnote">This tool identifies patterns in a photo. It does not replace a visit to an agricultural expert.</p>
+  </main>
+
+  <script>
+    const MAX_BYTES = 4 * 1024 * 1024;
+    const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const METER_SEGMENTS = 20;
+
+    const $ = (id) => document.getElementById(id);
+
+    let currentFile = null;
+    let previewUrl = null;
+    let lastResult = null;
+
+    function show(el, visible) {
+      el.style.display = visible ? "block" : "none";
+    }
+
+    function setUploadError(message) {
+      $("uploadError").textContent = message;
+      show($("uploadError"), Boolean(message));
+    }
+
+    function setExplainError(message) {
+      $("explainError").textContent = message;
+      show($("explainError"), Boolean(message));
+    }
+
+    function fileProblem(file) {
+      if (!file) return "Choose an image file to continue.";
+      const looksLikeImage = /\.(jpe?g|png|webp)$/i.test(file.name);
+      const typeOk = ACCEPTED_TYPES.includes(file.type) || (!file.type && looksLikeImage);
+      if (!typeOk) return "This file is not an image we can read. Please upload a JPG, PNG or WEBP photo.";
+      if (file.size === 0) return "This file is empty. Choose another image.";
+      if (file.size > MAX_BYTES) return "This image is larger than 4 MB. Choose a smaller photo.";
+      return "";
+    }
+
+    function networkMessage(err) {
+      if (err instanceof TypeError) return "Could not reach the server. Check your connection and try again.";
+      return err.message || "Something went wrong. Please try again.";
+    }
+
+    async function readJson(res) {
+      try {
+        return await res.json();
+      } catch {
+        return {};
+      }
+    }
+
+    function resetExplanation() {
+      $("explanation").textContent = "";
+      show($("explanation"), false);
+      setExplainError("");
+    }
+
+    function reset() {
+      currentFile = null;
+      lastResult = null;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+      $("preview").removeAttribute("src");
+      show($("preview"), false);
+      $("fileInput").value = "";
+      $("analyzeBtn").disabled = true;
+      $("clearBtn").disabled = true;
+      setUploadError("");
+      show($("loading"), false);
+      show($("result"), false);
+      resetExplanation();
+    }
+
+    function chooseFile(file) {
+      reset();
+      const problem = fileProblem(file);
+      if (problem) {
+        setUploadError(problem);
+        return;
+      }
+      currentFile = file;
+      previewUrl = URL.createObjectURL(file);
+      $("preview").src = previewUrl;
+      show($("preview"), true);
+      $("analyzeBtn").disabled = false;
+      $("clearBtn").disabled = false;
+    }
+
+    function renderMeter(percent) {
+      const meter = $("meter");
+      meter.innerHTML = "";
+      const lit = Math.round((percent / 100) * METER_SEGMENTS);
+      for (let i = 0; i < METER_SEGMENTS; i++) {
+        const seg = document.createElement("span");
+        if (i < lit) seg.classList.add("on");
+        meter.appendChild(seg);
+      }
+    }
+
+    function renderResult(data) {
+      $("plantName").textContent = data.plant || "Plant not identified";
+      $("condition").textContent = data.status || data.label;
+
+      const badge = $("badge");
+      badge.textContent = data.is_healthy ? "Looks healthy" : "Condition found";
+      badge.className = "badge " + (data.is_healthy ? "healthy" : "condition-found");
+
+      const percent = Number(data.confidence);
+      $("confidenceValue").textContent = percent.toFixed(1) + "%";
+      renderMeter(percent);
+      show($("lowNote"), Boolean(data.low_confidence));
+
+      const list = $("otherList");
+      list.innerHTML = "";
+      const others = (data.top || []).slice(1);
+      others.forEach((item) => {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = item.plant ? `${item.plant}, ${item.status}` : item.status;
+        const score = document.createElement("span");
+        score.textContent = Number(item.confidence).toFixed(1) + "%";
+        li.append(name, score);
+        list.appendChild(li);
+      });
+      show(list, others.length > 0);
+
+      show($("result"), true);
+    }
+
+    // File selection and drag and drop
+    const dropzone = $("dropzone");
+    ["dragenter", "dragover"].forEach((evt) =>
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("is-dragging");
+      })
+    );
+    ["dragleave", "drop"].forEach((evt) =>
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("is-dragging");
+      })
+    );
+    dropzone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer.files[0];
+      if (file) chooseFile(file);
+    });
+    $("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) chooseFile(file);
+    });
+    $("clearBtn").addEventListener("click", reset);
+
+    // Analyze
+    $("analyzeBtn").addEventListener("click", async () => {
+      if (!currentFile) return;
+      setUploadError("");
+      show($("result"), false);
+      resetExplanation();
+      $("analyzeBtn").disabled = true;
+      show($("loading"), true);
+
+      try {
+        const form = new FormData();
+        form.append("file", currentFile);
+        const res = await fetch("/api/predict", { method: "POST", body: form });
+        const data = await readJson(res);
+        if (!res.ok) throw new Error(data.error || "The image could not be analyzed. Please try again.");
+        lastResult = data;
+        renderResult(data);
+      } catch (err) {
+        setUploadError(networkMessage(err));
+      } finally {
+        show($("loading"), false);
+        $("analyzeBtn").disabled = false;
+      }
+    });
+
+    // Explain
+    $("explainBtn").addEventListener("click", async () => {
+      if (!lastResult) return;
+      const btn = $("explainBtn");
+      btn.disabled = true;
+      btn.textContent = "Explaining...";
+      resetExplanation();
+
+      try {
+        const res = await fetch("/api/explain", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            label: lastResult.label,
+            confidence: lastResult.confidence,
+          }),
+        });
+        const data = await readJson(res);
+        if (!res.ok) throw new Error(data.error || "No explanation is available right now. Please try again.");
+        $("explanation").textContent = data.explanation;
+        show($("explanation"), true);
+      } catch (err) {
+        setExplainError(networkMessage(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Explain Result";
+      }
+    });
+  </script>
+</body>
+</html>
