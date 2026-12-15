@@ -111,7 +111,7 @@
       flex: 1;
     }
 
-    /* Rich Forest Hero Banner inspired by TaniScan */
+    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 65%, var(--forest-bright) 100%);
       color: #ffffff;
@@ -183,7 +183,7 @@
       color: #ffffff;
     }
 
-    /* Two-column Workspace */
+    /* Workspace */
     .workspace {
       display: grid;
       grid-template-columns: 1fr 1.05fr;
@@ -403,7 +403,7 @@
 
     .empty-state p {
       margin: 0 auto;
-      max-width: 34ch;
+      max-width: 36ch;
       font-size: 0.88rem;
     }
 
@@ -445,6 +445,10 @@
       flex-wrap: wrap;
     }
 
+    .diagnosis-banner.is-invalid {
+      background: #4b1814;
+    }
+
     .plant-label {
       margin: 0;
       font-size: 0.8rem;
@@ -452,6 +456,10 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--mint);
+    }
+
+    .diagnosis-banner.is-invalid .plant-label {
+      color: #fda29b;
     }
 
     .condition-title {
@@ -472,6 +480,7 @@
 
     .badge.healthy { background: var(--mint-soft); color: var(--forest-dark); }
     .badge.condition-found { background: var(--warn-soft); color: var(--warn); }
+    .badge.invalid { background: var(--danger-soft); color: var(--danger); }
 
     /* Confidence Bar */
     .confidence-box {
@@ -502,6 +511,63 @@
       background: linear-gradient(90deg, var(--forest-mid), #3fa364);
       border-radius: 999px;
       transition: width 0.45s ease;
+    }
+
+    .bar-fill.is-low {
+      background: linear-gradient(90deg, #b42318, #d97706);
+    }
+
+    /* Screen Summary Pill + Clear Button */
+    .summary-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .summary-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+
+    .summary-text.is-disease {
+      color: var(--warn);
+    }
+
+    .summary-text.is-invalid {
+      color: var(--danger);
+    }
+
+    .btn-clear-sm {
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      background: #e7efe9;
+      color: var(--ink);
+    }
+
+    .btn-clear-sm:hover {
+      background: #d7e4db;
+    }
+
+    /* Invalid / Non-Plant Notice */
+    .invalid-note {
+      display: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
     }
 
     .low-note {
@@ -572,6 +638,14 @@
       background: var(--forest-mid);
     }
 
+    .explain-blocked-note {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--danger);
+      font-weight: 500;
+    }
+
     .explanation {
       display: none;
       margin: 14px 0 0;
@@ -620,7 +694,7 @@
       <div>
         <span class="hero-eyebrow">Botanical Vision Diagnostics</span>
         <h1>Show it a leaf. Spot early stress fast.</h1>
-        <p>Upload a clear photo of a single leaf to identify the plant species, check for leaf diseases, and generate an AI explanation.</p>
+        <p>Upload a clear photo of a single leaf from one of the 14 supported plant species to check whether it is normal or has a detected leaf condition.</p>
       </div>
       <div class="specs">
         <span class="spec-tag">MobileNetV2 Vision</span>
@@ -687,7 +761,7 @@
             </svg>
           </div>
           <h3>No leaf scanned yet</h3>
-          <p>Select a leaf photo on the left and click <strong>Analyze Leaf</strong> to view the species, condition, and confidence score.</p>
+          <p>Select a leaf photo on the left and click <strong>Analyze Leaf</strong> to see the normal/disease percentage and species match.</p>
         </div>
 
         <div class="loading-box" id="loading">
@@ -697,7 +771,7 @@
         </div>
 
         <div class="result" id="result">
-          <div class="diagnosis-banner">
+          <div class="diagnosis-banner" id="diagnosisBanner">
             <div>
               <p class="plant-label" id="plantName"></p>
               <h3 class="condition-title" id="condition"></h3>
@@ -715,7 +789,18 @@
             </div>
           </div>
 
-          <div class="low-note" id="lowNote">The model is not very sure about this photo. A closer, well-lit shot of a single leaf usually helps.</div>
+          <div class="summary-bar">
+            <span class="summary-text" id="summaryText"></span>
+            <button type="button" class="btn-clear-sm" id="resultClearBtn">Clear</button>
+          </div>
+
+          <div class="invalid-note" id="invalidNote">
+            <strong>No valid plant species / unclear leaf detected:</strong> This image does not look like a clear leaf from one of the 14 supported crop species (such as Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Pepper, Potato, Raspberry, Soybean, Squash, Strawberry, or Tomato). Please upload a clear single-leaf image. AI explanation is disabled for uncertain/non-plant images.
+          </div>
+
+          <div class="low-note" id="lowNote">
+            Moderate confidence: a closer, well-lit photo of a single leaf will give a stronger result.
+          </div>
 
           <div id="otherWrap">
             <p class="sub-heading">Alternative Matches</p>
@@ -729,6 +814,9 @@
               </svg>
               Explain Result with AI
             </button>
+            <div class="explain-blocked-note" id="explainBlockedNote">
+              Explainable AI is turned off because no reliable plant species match was found. Upload a valid plant leaf image first.
+            </div>
             <div class="message error" id="explainError" role="alert"></div>
             <p class="explanation" id="explanation"></p>
           </div>
@@ -744,12 +832,14 @@
   <script>
     const MAX_BYTES = 4 * 1024 * 1024;
     const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const MIN_VALID_CONFIDENCE = 50.0;
 
     const $ = (id) => document.getElementById(id);
 
     let currentFile = null;
     let previewUrl = null;
     let lastResult = null;
+    let isValidLeafResult = false;
 
     function show(el, visible, displayType = "block") {
       el.style.display = visible ? displayType : "none";
@@ -797,6 +887,7 @@
     function reset() {
       currentFile = null;
       lastResult = null;
+      isValidLeafResult = false;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
       $("preview").removeAttribute("src");
@@ -804,6 +895,8 @@
       $("fileInput").value = "";
       $("analyzeBtn").disabled = true;
       $("clearBtn").disabled = true;
+      $("explainBtn").disabled = false;
+      show($("explainBlockedNote"), false);
       setUploadError("");
       show($("loading"), false);
       show($("result"), false);
@@ -829,17 +922,57 @@
     }
 
     function renderResult(data) {
-      $("plantName").textContent = data.plant || "Plant not identified";
-      $("condition").textContent = data.status || data.label;
-
-      const badge = $("badge");
-      badge.textContent = data.is_healthy ? "Healthy Leaf" : "Condition Found";
-      badge.className = "badge " + (data.is_healthy ? "healthy" : "condition-found");
-
       const percent = Math.max(0, Math.min(100, Number(data.confidence)));
+      const hasPlantSpecies = Boolean(data.plant && String(data.plant).trim().length > 0);
+      const isUncertain = !hasPlantSpecies || Boolean(data.low_confidence) || percent < MIN_VALID_CONFIDENCE;
+      isValidLeafResult = !isUncertain;
+
+      const banner = $("diagnosisBanner");
+      const badge = $("badge");
+      const summaryText = $("summaryText");
+      const barFill = $("barFill");
+
       $("confidenceValue").textContent = percent.toFixed(1) + "%";
-      $("barFill").style.width = percent.toFixed(1) + "%";
-      show($("lowNote"), Boolean(data.low_confidence));
+      barFill.style.width = percent.toFixed(1) + "%";
+
+      if (isUncertain) {
+        banner.classList.add("is-invalid");
+        barFill.classList.add("is-low");
+        $("plantName").textContent = "Plant Species Not Confirmed";
+        $("condition").textContent = "Please Give a Clear Plant Species Image";
+        badge.textContent = "Uncertain / Non-Plant";
+        badge.className = "badge invalid";
+
+        summaryText.textContent = `${percent.toFixed(1)}% Unreliable Match — No Plant Species Confirmed`;
+        summaryText.className = "summary-text is-invalid";
+
+        show($("invalidNote"), true);
+        show($("lowNote"), false);
+        $("explainBtn").disabled = true;
+        show($("explainBlockedNote"), true);
+      } else {
+        banner.classList.remove("is-invalid");
+        barFill.classList.remove("is-low");
+        $("plantName").textContent = data.plant;
+        $("condition").textContent = data.status || data.label;
+
+        if (data.is_healthy) {
+          badge.textContent = "Normal / Healthy";
+          badge.className = "badge healthy";
+          summaryText.textContent = `${percent.toFixed(1)}% Normal (Healthy Leaf)`;
+          summaryText.className = "summary-text";
+        } else {
+          badge.textContent = "Disease Found";
+          badge.className = "badge condition-found";
+          summaryText.textContent = `${percent.toFixed(1)}% Disease Detected (${data.status || data.label})`;
+          summaryText.className = "summary-text is-disease";
+        }
+
+        show($("invalidNote"), false);
+        show($("lowNote"), percent < 70);
+        $("explainBtn").disabled = false;
+        show($("explainBlockedNote"), false);
+      }
 
       const list = $("otherList");
       list.innerHTML = "";
@@ -882,6 +1015,7 @@
       if (file) chooseFile(file);
     });
     $("clearBtn").addEventListener("click", reset);
+    $("resultClearBtn").addEventListener("click", reset);
 
     // Analyze
     $("analyzeBtn").addEventListener("click", async () => {
@@ -910,9 +1044,9 @@
       }
     });
 
-    // Explain
+    // Explain (blocked when no valid plant species match is found)
     $("explainBtn").addEventListener("click", async () => {
-      if (!lastResult) return;
+      if (!lastResult || !isValidLeafResult) return;
       const btn = $("explainBtn");
       btn.disabled = true;
       btn.textContent = "Generating AI Explanation...";
@@ -934,7 +1068,7 @@
       } catch (err) {
         setExplainError(networkMessage(err));
       } finally {
-        btn.disabled = false;
+        btn.disabled = !isValidLeafResult;
         btn.textContent = "Explain Result with AI";
       }
     });
