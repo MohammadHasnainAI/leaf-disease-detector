@@ -268,6 +268,7 @@
 
     /* Dropzone */
     .dropzone {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -289,10 +290,11 @@
 
     .dropzone input[type="file"] {
       position: absolute;
-      width: 1px;
-      height: 1px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       opacity: 0;
-      pointer-events: none;
+      cursor: pointer;
     }
 
     .upload-icon {
@@ -304,6 +306,7 @@
       display: grid;
       place-items: center;
       margin-bottom: 7px;
+      pointer-events: none;
     }
 
     .dropzone-title {
@@ -311,11 +314,13 @@
       font-size: 0.88rem;
       color: var(--ink);
       margin-bottom: 2px;
+      pointer-events: none;
     }
 
     .dropzone-hint {
       color: var(--muted);
       font-size: 0.76rem;
+      pointer-events: none;
     }
 
     /* Preview Frame */
@@ -942,7 +947,7 @@
           <span data-i18n="uploadBtn">Upload Photo</span>
         </button>
 
-        <label class="dropzone" id="dropzone" for="fileInput">
+        <div class="dropzone" id="dropzone">
           <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/*">
           <span class="upload-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -953,7 +958,7 @@
           </span>
           <span class="dropzone-title" data-i18n="dropTitle">Drop a leaf image here or click to browse</span>
           <span class="dropzone-hint" data-i18n="dropHint">Supports JPG, PNG, or WEBP (auto-resized if large)</span>
-        </label>
+        </div>
 
         <div class="preview-wrap" id="previewWrap">
           <img id="preview" class="preview" alt="Preview of the selected leaf">
@@ -1294,37 +1299,70 @@
       if (!file) return t("errNoFile");
       if (file.size === 0) return t("errEmpty");
       const isImageMime = file.type && file.type.startsWith("image/");
-      const looksLikeImage = /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
+      const looksLikeImage = /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(file.name);
       if (!isImageMime && !looksLikeImage) return t("errBadType");
       return "";
     }
 
-    function loadImageFromFile(file) {
+    function canvasToBlobWithTimeout(canvas, mime, quality, timeoutMs = 2500) {
+      return new Promise((resolve) => {
+        let done = false;
+        const timer = setTimeout(() => {
+          if (!done) {
+            done = true;
+            resolve(null);
+          }
+        }, timeoutMs);
+        canvas.toBlob((blob) => {
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            resolve(blob);
+          }
+        }, mime, quality);
+      });
+    }
+
+    function loadImageWithTimeout(file, timeoutMs = 2500) {
       return new Promise((resolve, reject) => {
         const url = URL.createObjectURL(file);
         const img = new Image();
+        let done = false;
+        const timer = setTimeout(() => {
+          if (!done) {
+            done = true;
+            URL.revokeObjectURL(url);
+            reject(new Error("timeout"));
+          }
+        }, timeoutMs);
         img.onload = () => {
-          URL.revokeObjectURL(url);
-          resolve(img);
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            URL.revokeObjectURL(url);
+            resolve(img);
+          }
         };
         img.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error("Image decode failed"));
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            URL.revokeObjectURL(url);
+            reject(new Error("error"));
+          }
         };
         img.src = url;
       });
     }
 
     async function resizeImageIfNeeded(file) {
+      if (file.size <= TARGET_MAX_BYTES) return file;
       try {
-        const img = await loadImageFromFile(file);
+        const img = await loadImageWithTimeout(file);
         let { width, height } = img;
         if (!width || !height) return file;
 
         const maxSide = Math.max(width, height);
-        const needsResize = maxSide > TARGET_MAX_DIM || file.size > TARGET_MAX_BYTES;
-        if (!needsResize) return file;
-
         if (maxSide > TARGET_MAX_DIM) {
           const scale = TARGET_MAX_DIM / maxSide;
           width = Math.max(1, Math.round(width * scale));
@@ -1338,13 +1376,13 @@
         ctx.drawImage(img, 0, 0, width, height);
 
         let quality = 0.85;
-        let blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", quality));
+        let blob = await canvasToBlobWithTimeout(canvas, "image/jpeg", quality);
         while (blob && blob.size > TARGET_MAX_BYTES && quality > 0.5) {
-          quality -= 0.1;
-          blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", quality));
+          quality -= 0.12;
+          blob = await canvasToBlobWithTimeout(canvas, "image/jpeg", quality);
         }
 
-        if (!blob) return file;
+        if (!blob || blob.size >= file.size) return file;
         const baseName = file.name.replace(/\.[^.]+$/, "") || "leaf";
         return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
       } catch {
@@ -1399,6 +1437,23 @@
       clearResultPanels();
     }
 
+    function applySelectedFile(fileToUse) {
+      if (fileToUse.size > MAX_BYTES) {
+        setUploadError(t("errTooBig"));
+        return;
+      }
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      currentFile = fileToUse;
+      previewUrl = URL.createObjectURL(currentFile);
+      $("preview").src = previewUrl;
+      $("gradOrigImg").src = previewUrl;
+      $("fileName").textContent = currentFile.name;
+      $("fileSize").textContent = Math.max(1, Math.round(currentFile.size / 1024)) + " KB";
+      show($("previewWrap"), true, "flex");
+      $("analyzeBtn").disabled = false;
+      $("clearBtn").disabled = false;
+    }
+
     async function chooseFile(file) {
       setUploadError("");
       clearResultPanels();
@@ -1409,22 +1464,17 @@
         return;
       }
 
-      const processedFile = await resizeImageIfNeeded(file);
-      if (processedFile.size > MAX_BYTES) {
-        setUploadError(t("errTooBig"));
-        return;
+      // Show the selected image right away so the user always sees it received
+      applySelectedFile(file);
+
+      // Resize large photos in the background and update if smaller
+      if (file.size > TARGET_MAX_BYTES) {
+        const resized = await resizeImageIfNeeded(file);
+        if (currentFile === file && resized && resized !== file) {
+          applySelectedFile(resized);
+        }
       }
 
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      currentFile = processedFile;
-      previewUrl = URL.createObjectURL(currentFile);
-      $("preview").src = previewUrl;
-      $("gradOrigImg").src = previewUrl;
-      $("fileName").textContent = currentFile.name;
-      $("fileSize").textContent = Math.max(1, Math.round(currentFile.size / 1024)) + " KB";
-      show($("previewWrap"), true, "flex");
-      $("analyzeBtn").disabled = false;
-      $("clearBtn").disabled = false;
       $("fileInput").value = "";
     }
 
